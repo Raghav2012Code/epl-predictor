@@ -167,6 +167,7 @@ class PremierLeaguePredictionPipeline:
         self.best_model_name: str = "XGBoost"
         self.best_model: Optional[MatchPredictorModel] = None
         self.validation_receipt: Optional[Dict[str, Any]] = None
+        self.strength_diagnostics: Optional[List[Dict[str, Any]]] = None
 
     def load_data(
         self, force_download: bool = False, offline: bool | None = None
@@ -251,6 +252,7 @@ class PremierLeaguePredictionPipeline:
         split_date = pd.to_datetime(split_date_str)
 
         from src.models import build_rolling_folds, select_by_pooled_rps
+        from src.strength import build_strength_diagnostics
 
         # Rolling-origin validation: the validation region (date >= cutoff)
         # is chunked into date-contiguous folds; each fold trains strictly
@@ -258,6 +260,12 @@ class PremierLeaguePredictionPipeline:
         # train_and_benchmark_models, so calibration/evaluation stays
         # disjoint inside every fold.
         folds = build_rolling_folds(self.engineered_df, n_folds=3, validation_from=split_date)
+        # Per-fold strength ratings are a diagnostic surface for now; issue #69
+        # wires them into the feature set. They are not model input here.
+        self.strength_diagnostics = build_strength_diagnostics(folds)
+        logger.info(
+            f"      - Strength rating snapshots (diagnostic, not features): {len(self.strength_diagnostics)} folds."
+        )
         per_fold_models: List[Dict[str, MatchPredictorModel]] = []
         per_fold_metrics: List[Dict[str, Any]] = []
         for fold_no, (train_df, val_df) in enumerate(folds, start=1):
