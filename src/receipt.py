@@ -25,6 +25,12 @@ Schema v3 adds calibration: per-outcome expected calibration error and
 reliability points on fixed, recorded bin edges, with a macro figure. The
 binning is the plot path's own helper, so the receipt and the reliability
 PNG cannot disagree.
+
+Within v3 the per-model ``calibration`` block is additive: the method chosen
+per fold, its parameters, the per-candidate RPS (the selection metric) and log
+loss, and the RPS/NLL curve over the temperature grid. It explains an identity
+map (temperature 1.0) instead of leaving it suspicious, and it needs no schema
+bump because no existing key changed.
 """
 
 from __future__ import annotations
@@ -71,6 +77,61 @@ class ReceiptSchemaError(ValueError):
 
 def _round(value: float) -> float:
     return float(round(float(value), FLOAT_PRECISION))
+
+
+def _optional_round(value: Any) -> float | None:
+    """Rounds a metric, recording non-finite values as null.
+
+    An inapplicable or failed calibration candidate scores +inf, which is not
+    valid JSON and would break every later reader of the artifact.
+    """
+    if value is None:
+        return None
+    value = float(value)
+    return _round(value) if np.isfinite(value) else None
+
+
+def _calibration_selection_block(
+    per_fold_metrics: Sequence[Dict[str, Dict[str, Any]]],
+    model_name: str,
+) -> Dict[str, Any]:
+    """Per-fold calibration choice, its parameters, and the scoring evidence.
+
+    Additive to schema v3. Metric dicts recorded before calibration selection
+    was auditable carry none of these keys, so every field degrades to null or
+    empty instead of disappearing, and an older receipt still diffs cleanly
+    through ``src.experiments``.
+    """
+    folds: List[Dict[str, Any]] = []
+    for fold_no, metrics in enumerate(per_fold_metrics, start=1):
+        entry = metrics.get(model_name) or {}
+        curve = entry.get("calibration_temperature_curve") or []
+        folds.append(
+            {
+                "fold": fold_no,
+                "method": entry.get("calibration_method"),
+                "selection_metric": entry.get("calibration_selection_metric"),
+                "params": dict(entry.get("calibration_params") or {}),
+                "scores": {
+                    key: _optional_round(value)
+                    for key, value in (entry.get("calibration_scores") or {}).items()
+                },
+                "scores_nll": {
+                    key: _optional_round(value)
+                    for key, value in (entry.get("calibration_scores_nll") or {}).items()
+                },
+                "temperature_curve": [
+                    {
+                        "temperature": _optional_round(point.get("temperature")),
+                        "rps": _optional_round(point.get("rps")),
+                        "nll": _optional_round(point.get("nll")),
+                    }
+                    for point in curve
+                    if isinstance(point, dict)
+                ],
+            }
+        )
+    return {"folds": folds}
 
 
 def row_rps(probas: np.ndarray, actual: np.ndarray) -> np.ndarray:
@@ -588,6 +649,7 @@ def build_receipt(
                 key: bootstrap_interval(loss_series[key], resample_indices, ci_level)
                 for key in CI_METRIC_KEYS
             },
+            "calibration": _calibration_selection_block(per_fold_metrics, name),
         }
 
     diagnostics = build_diagnostics(rows, model_names, lopsided_gap_threshold)

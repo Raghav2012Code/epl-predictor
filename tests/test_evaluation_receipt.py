@@ -462,3 +462,69 @@ def test_receipt_records_calibration_and_conserves_rows():
         )
 
 
+def test_receipt_records_the_calibration_choice_params_and_temperature_curve():
+    """The receipt must explain the choice, not just name it.
+
+    An identity temperature (T = 1.0) looks like skipped calibration unless the
+    grid curve shows what the neighbours cost, so the curve is part of the
+    record, together with the log loss of every candidate.
+    """
+    frame = _frame()
+    folds = _folds(frame)
+    per_fold = [_fold_metrics(val_df) for _, val_df in folds]
+    curve = [
+        {"temperature": t, "rps": 0.2 + abs(t - 1.0) / 10.0, "nll": 1.0 + abs(t - 1.0)}
+        for t in (0.5, 1.0, 1.5)
+    ]
+    for metrics in per_fold:
+        for name in MODELS:
+            metrics[name].update(
+                {
+                    "calibration_method": "vector",
+                    "calibration_selection_metric": "rps",
+                    "calibration_params": {
+                        "weights": [1.0, 0.9, 1.1],
+                        "intercept": [0.0, 0.01, -0.02],
+                    },
+                    "calibration_scores": {
+                        "temperature": 0.21,
+                        "vector": 0.205,
+                        "sigmoid": float("inf"),
+                        "isotonic": 0.22,
+                    },
+                    "calibration_scores_nll": {
+                        "temperature": 1.02,
+                        "vector": 1.0,
+                        "sigmoid": float("inf"),
+                        "isotonic": 1.05,
+                    },
+                    "calibration_temperature_curve": curve,
+                }
+            )
+
+    receipt = _receipt(folds, per_fold, frame)
+
+    block = receipt["models"]["Model A"]["calibration"]
+    assert [entry["fold"] for entry in block["folds"]] == [1, 2, 3]
+    first = block["folds"][0]
+    assert first["method"] == "vector"
+    assert first["selection_metric"] == "rps"
+    assert first["params"]["weights"] == [1.0, 0.9, 1.1]
+    assert first["scores"]["vector"] == 0.205
+    assert first["scores_nll"]["vector"] == 1.0
+    # +inf is not valid JSON, so a candidate that could not be evaluated is
+    # recorded as null rather than making the artifact unreadable.
+    assert first["scores"]["sigmoid"] is None
+    assert [point["temperature"] for point in first["temperature_curve"]] == [0.5, 1.0, 1.5]
+    assert [point["nll"] for point in first["temperature_curve"]] == [1.5, 1.0, 1.5]
+    json.dumps(receipt)
+
+
+def test_receipt_calibration_block_is_additive_for_older_metric_dicts():
+    """A receipt built from pre-selection metrics keeps a stable shape."""
+    receipt = _build(_frame())
+    entry = receipt["models"]["Model A"]["calibration"]["folds"][0]
+    assert entry["method"] is None
+    assert entry["params"] == {}
+    assert entry["scores"] == {}
+    assert entry["temperature_curve"] == []
