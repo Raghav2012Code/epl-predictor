@@ -112,6 +112,8 @@ def _calibration_selection_block(
                 "method": entry.get("calibration_method"),
                 "selection_metric": entry.get("calibration_selection_metric"),
                 "selection": dict(entry.get("calibration_selection") or {}),
+                # Issue #62: per-venue goal corrections, recorded only.
+                "goal_corrections": dict(entry.get("venue_goal_corrections") or {}),
                 "params": dict(entry.get("calibration_params") or {}),
                 "scores": {
                     key: _optional_round(value)

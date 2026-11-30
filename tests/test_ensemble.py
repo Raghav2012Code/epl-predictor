@@ -1,4 +1,4 @@
-"""Unit tests for the Elo-Poisson member and the stacked ensemble."""
+﻿"""Unit tests for the Elo-Poisson member and the stacked ensemble."""
 
 import numpy as np
 import pandas as pd
@@ -11,6 +11,7 @@ from src.models import (
     StackedEnsembleModel,
     blend_market_probabilities,
     fit_goal_calibration,
+    fit_venue_goal_calibration,
     favor_outcome_from_proba,
     select_calibration_method,
     train_stacked_ensemble,
@@ -477,3 +478,48 @@ def test_calibration_selection_is_deterministic_and_skips_dead_candidates():
     assert first == second
     assert "isotonic" not in first[1]["challengers"]
     assert "sigmoid" not in first[1]["challengers"]
+
+
+def test_venue_goal_corrections_shrink_toward_the_global_correction():
+    # Calibration slices carry ~8 rows per venue, so a thin venue's wild raw
+    # ratio must be pulled back toward the global correction, while a thick
+    # venue keeps almost all of its own signal.
+    predicted_home = np.ones(48)
+    predicted_away = np.ones(48)
+    actual_home = np.ones(48)
+    actual_away = np.ones(48)
+    actual_home[:8] = 2.0  # thin venue: raw ratio clips at the 1.25 bound
+    venues = ["Thin"] * 8 + ["Thick"] * 40
+
+    record = fit_venue_goal_calibration(
+        predicted_home, predicted_away, actual_home, actual_away, venues,
+        global_home=1.05, global_away=1.0, shrinkage_matches=20.0,
+    )
+
+    thin = record["venues"]["Thin"]
+    thick = record["venues"]["Thick"]
+    assert thin["raw_home"] == pytest.approx(1.25)
+    assert 1.05 < thin["home"] < 1.25
+    assert thin["shrink_weight"] == pytest.approx(round(8 / 28, 6))
+    assert thick["raw_home"] == pytest.approx(1.0)
+    assert thick["home"] == pytest.approx(1.0167, abs=1e-3)
+    assert thick["shrink_weight"] > thin["shrink_weight"]
+
+
+def test_venue_goal_corrections_record_their_derivation_and_degrade_safely():
+    empty = fit_venue_goal_calibration([], [], [], [], [], 1.0, 1.0)
+    assert empty["venues"] == {}
+    assert empty["global"] == {"home": 1.0, "away": 1.0}
+
+    mismatched = fit_venue_goal_calibration([1.0], [1.0], [1.0], [1.0], ["A", "B"], 1.0, 1.0)
+    assert mismatched["venues"] == {}
+
+    record = fit_venue_goal_calibration(
+        np.ones(4), np.ones(4), np.full(4, 1.2), np.ones(4), ["A"] * 4, 1.0, 1.0
+    )
+    entry = record["venues"]["A"]
+    assert record["shrinkage_matches"] == 20.0
+    assert entry["rows"] == 4
+    assert entry["raw_home"] == pytest.approx(1.2)
+    assert entry["home"] == pytest.approx((4 * 1.2 + 20 * 1.0) / 24)
+    assert entry["shrink_weight"] == pytest.approx(round(4 / 24, 6))

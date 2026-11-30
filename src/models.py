@@ -237,6 +237,65 @@ def fit_goal_calibration(
     return home, away
 
 
+def fit_venue_goal_calibration(
+    predicted_home: np.ndarray,
+    predicted_away: np.ndarray,
+    actual_home: np.ndarray,
+    actual_away: np.ndarray,
+    venues: Sequence[Any],
+    global_home: float,
+    global_away: float,
+    shrinkage_matches: float = 20.0,
+) -> Dict[str, Any]:
+    """Per-venue goal corrections, shrunk toward the global correction.
+
+    A fold's calibration slice carries roughly eight home matches per venue, so
+    a raw per-venue ratio is noise -- one 2-0 win moves it by tens of percent.
+    Each venue's ratio is therefore shrunk toward the global correction with
+    ``shrinkage_matches`` pseudo-matches: ``(n * raw + k * global) / (n + k)``.
+
+    Every input to that value is recorded (rows, raw ratio, shrink weight) so
+    the result can be judged rather than trusted. Serving does not consume
+    these values: issue #62 keeps behaviour unchanged, so this is a recorded
+    measurement, not a serving parameter.
+    """
+    pred_h = np.maximum(0.05, np.asarray(predicted_home, dtype=float))
+    pred_a = np.maximum(0.05, np.asarray(predicted_away, dtype=float))
+    true_h = np.asarray(actual_home, dtype=float)
+    true_a = np.asarray(actual_away, dtype=float)
+    venue = np.asarray(list(venues), dtype=object).reshape(-1)
+    n = len(pred_h)
+
+    record: Dict[str, Any] = {
+        "shrinkage_matches": float(shrinkage_matches),
+        "global": {
+            "home": round(float(global_home), 6),
+            "away": round(float(global_away), 6),
+        },
+        "venues": {},
+    }
+    if n == 0 or not (len(pred_a) == len(true_h) == len(true_a) == len(venue) == n):
+        return record
+
+    k = max(0.0, float(shrinkage_matches))
+    for name in sorted(set(venue.tolist())):
+        mask = venue == name
+        rows = int(mask.sum())
+        raw_home = float(np.clip(true_h[mask].mean() / max(1e-6, pred_h[mask].mean()), 0.8, 1.25))
+        raw_away = float(np.clip(true_a[mask].mean() / max(1e-6, pred_a[mask].mean()), 0.8, 1.25))
+        home = (rows * raw_home + k * float(global_home)) / (rows + k)
+        away = (rows * raw_away + k * float(global_away)) / (rows + k)
+        record["venues"][str(name)] = {
+            "rows": rows,
+            "raw_home": round(raw_home, 6),
+            "raw_away": round(raw_away, 6),
+            "home": round(float(home), 6),
+            "away": round(float(away), 6),
+            "shrink_weight": round(rows / (rows + k), 6) if rows + k else 0.0,
+        }
+    return record
+
+
 def align_probas(classes, probas: np.ndarray, n_classes: int = 3) -> np.ndarray:
     """Aligns predict_proba output to the full [Away, Draw, Home] columns.
 
@@ -613,6 +672,9 @@ class MatchPredictorModel:
         # means): counters systematic under/over-prediction of Poisson means.
         self.home_goal_correction: float = 1.0
         self.away_goal_correction: float = 1.0
+        # Issue #62: per-venue corrections recorded for inspection only.
+        # Serving keeps using the two global values above, unchanged.
+        self.venue_goal_corrections: Dict[str, Any] = {}
         # Joint scoreline shape (fit on the calibration slice): Dixon-Coles
         # theta and grid dispersion. Defaults follow the joint tuning
         # receipt when present, else the legacy constants, until
@@ -671,8 +733,14 @@ class MatchPredictorModel:
         self.is_fitted = True
         return self
 
-    def calibrate_goals(self, X_cal: pd.DataFrame, y_hg, y_ag) -> Tuple[float, float]:
-        """Fits bounded goal corrections on a calibration slice only."""
+    def calibrate_goals(
+        self, X_cal: pd.DataFrame, y_hg, y_ag, venues: Optional[Sequence[Any]] = None
+    ) -> Tuple[float, float]:
+        """Fits bounded goal corrections on a calibration slice only.
+
+        With ``venues`` supplied, also records per-venue corrections for
+        inspection (issue #62). Serving keeps using the two global values.
+        """
         if len(X_cal) == 0:
             return self.home_goal_correction, self.away_goal_correction
         if self.home_regressor is None or self.away_regressor is None:
@@ -683,6 +751,16 @@ class MatchPredictorModel:
         self.home_goal_correction, self.away_goal_correction = fit_goal_calibration(
             pred_h, pred_a, np.asarray(y_hg, dtype=float), np.asarray(y_ag, dtype=float)
         )
+        if venues is not None:
+            self.venue_goal_corrections = fit_venue_goal_calibration(
+                pred_h,
+                pred_a,
+                np.asarray(y_hg, dtype=float),
+                np.asarray(y_ag, dtype=float),
+                venues,
+                self.home_goal_correction,
+                self.away_goal_correction,
+            )
         return self.home_goal_correction, self.away_goal_correction
 
     def calibrate_scoreline(self, X_cal: pd.DataFrame, y_hg, y_ag,
@@ -1264,6 +1342,7 @@ def _score_benchmark_model(
     y_val_outcome: pd.Series,
     y_val_hg: pd.Series,
     y_val_ag: pd.Series,
+    venues: Optional[pd.Series] = None,
 ) -> Dict[str, Any]:
     """Calibrates one model and scores it on the disjoint evaluation slice.
 
@@ -1278,6 +1357,7 @@ def _score_benchmark_model(
             X_val.iloc[calibration_slice],
             y_val_hg.iloc[calibration_slice],
             y_val_ag.iloc[calibration_slice],
+            venues=venues.iloc[calibration_slice] if venues is not None else None,
         )
         model.calibrate_scoreline(
             X_val.iloc[calibration_slice],
@@ -1378,6 +1458,7 @@ def _score_benchmark_model(
         "calibration_scores_nll": getattr(model, "calibration_scores_nll", {}),
         "calibration_selection_metric": getattr(model, "calibration_selection_metric", "rps"),
         "calibration_selection": getattr(model, "calibration_selection", {}),
+        "venue_goal_corrections": getattr(model, "venue_goal_corrections", {}),
         "calibration_params": getattr(model, "calibration_params", {}),
         "calibration_temperature_curve": getattr(model, "calibration_temperature_curve", []),
         "home_goal_correction": model.home_goal_correction,
@@ -1435,7 +1516,8 @@ def train_and_benchmark_models(
         model.fit(X_train, y_train_outcome, y_train_hg, y_train_ag,
                   sample_weight=_train_weights)
         metrics[name] = _score_benchmark_model(
-            model, X_val, y_val_outcome, y_val_hg, y_val_ag
+            model, X_val, y_val_outcome, y_val_hg, y_val_ag,
+            venues=val_df["home_team"] if "home_team" in val_df.columns else None,
         )
 
     # Stacked ensemble: level-0 members fit on train rows, meta-learner
@@ -1444,7 +1526,8 @@ def train_and_benchmark_models(
                                      sample_weight=_train_weights)
     models["Stacked"] = stacked
     metrics["Stacked"] = _score_benchmark_model(
-        stacked, X_val, y_val_outcome, y_val_hg, y_val_ag
+        stacked, X_val, y_val_outcome, y_val_hg, y_val_ag,
+        venues=val_df["home_team"] if "home_team" in val_df.columns else None,
     )
 
     return models, metrics
