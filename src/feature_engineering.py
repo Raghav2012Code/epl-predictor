@@ -817,6 +817,15 @@ def build_engineered_dataset(
     merged = matches_with_h2h.merge(home_subset, on="match_id", how="left")
     merged = merged.merge(away_subset, on="match_id", how="left")
 
+    # 5. Opponent-adjusted strength differentials (issue #69). Fitted once per
+    # matchday on strictly earlier matches, so the block is point-in-time by
+    # construction and cannot see its own or any later result. Off by default:
+    # measured and rejected on RPS, see src/strength.py and config.yaml.
+    from src.strength import build_strength_features, strength_features_enabled
+
+    if strength_features_enabled():
+        merged = merged.merge(build_strength_features(merged), on="match_id", how="left")
+
     # Differential features (home - away advantage indicators)
     for w in WINDOWS:
         merged[f"diff_roll_goals_for_{w}"] = merged[f"home_roll_goals_for_{w}"] - merged[f"away_roll_goals_for_{w}"]
@@ -894,6 +903,10 @@ def build_engineered_dataset(
             if col.startswith("diff_") or "momentum" in col:
                 merged[col] = merged[col].fillna(0.0)
                 continue
+            # Expected-goal indices are centred on 1.0 (league average), not 0.
+            if col in ("strength_xg_for", "strength_xg_against"):
+                merged[col] = merged[col].fillna(1.0)
+                continue
             fallback = 0.0
             for key, val in LEAGUE_DEFAULTS.items():
                 if col.endswith(key) or key in col:
@@ -963,6 +976,14 @@ def get_feature_column_names() -> List[str]:
 
     # Pre-kickoff bookmaker market signals (neutral-filled when unavailable)
     cols.extend(ODDS_FEATURE_COLUMNS)
+
+    # Opponent-adjusted strength differentials (issue #69). Dimensionless
+    # indices fitted on strictly prior matches only; see src/strength.py.
+    # Off by default: measured and rejected on RPS, see config.yaml.
+    from src.strength import STRENGTH_FEATURE_COLUMNS, strength_features_enabled
+
+    if strength_features_enabled():
+        cols.extend(STRENGTH_FEATURE_COLUMNS)
     return cols
 
 
@@ -1248,5 +1269,18 @@ def build_fixture_features(
 
     # Pre-kickoff market signals (live override -> historical frame -> neutral)
     feature_dict.update(resolve_odds_features(home_team, away_team, match_date, odds_row, odds_df))
+
+    # Opponent-adjusted strength differentials (issue #69). ``history`` is
+    # already strictly earlier than match_date, so this is the same
+    # point-in-time fit the training path performs per matchday. Off by default.
+    from src.strength import (
+        fit_strength_ratings,
+        strength_features_enabled,
+        strength_features_from_ratings,
+    )
+
+    if strength_features_enabled():
+        strength_ratings = fit_strength_ratings(history, match_date)
+        feature_dict.update(strength_features_from_ratings(strength_ratings, home_team, away_team))
 
     return pd.DataFrame([feature_dict])[feature_cols]

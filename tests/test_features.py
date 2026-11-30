@@ -5,6 +5,7 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
+from src.config import override_config
 from src.feature_engineering import (
     AWAY_TRAVEL_FALLBACK_KM,
     get_feature_column_names,
@@ -107,11 +108,21 @@ def test_travel_unknown_club_falls_back():
 
 
 def test_feature_count_includes_phase4():
+    # The issue #69 strength block is off by default (measured and rejected on
+    # RPS), so the registered set stays at 112 until the flag is flipped.
     assert len(get_feature_column_names()) == 112
     cols = get_feature_column_names()
     for col in ("home_congestion_14d", "away_congestion_14d",
                 "diff_congestion_14d", "away_travel_km"):
         assert col in cols
+    assert "diff_strength_attack" not in cols
+
+    with override_config({"model.use_strength_features": True}):
+        enabled = get_feature_column_names()
+        assert len(enabled) == 116
+        for col in ("diff_strength_attack", "diff_strength_defence",
+                    "strength_xg_for", "strength_xg_against"):
+            assert col in enabled
 
 
 def test_recency_weights_properties():

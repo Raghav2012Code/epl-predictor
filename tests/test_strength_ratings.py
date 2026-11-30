@@ -15,8 +15,11 @@ from src.models import build_rolling_folds
 from src.strength import (
     COLD_START_ATTACK,
     COLD_START_DEFENCE,
+    STRENGTH_FEATURE_COLUMNS,
     build_strength_diagnostics,
+    build_strength_features,
     fit_strength_ratings,
+    strength_features_from_ratings,
 )
 
 CUTOFF = "2024-03-01"
@@ -157,3 +160,55 @@ def test_ratings_order_clubs_by_opponent_adjusted_performance() -> None:
 
     assert ratings.loc["Strong", "attack"] > ratings.loc["Middling", "attack"] > ratings.loc["Weak", "attack"]
     assert ratings.loc["Strong", "defence"] < ratings.loc["Middling", "defence"] < ratings.loc["Weak", "defence"]
+
+
+def _feature_frame(rounds: int = 12) -> pd.DataFrame:
+    """Chronological round-robin with the match_id the feature block needs."""
+    return _round_robin(rounds=rounds).assign(match_id=lambda frame: frame.index)
+
+
+def test_strength_features_match_between_training_and_serving() -> None:
+    frame = _feature_frame()
+    block = build_strength_features(frame)
+
+    # Training path: the block's row for one match, fitted at that match's own
+    # matchday. Serving path: the same fit, called the way build_fixture_features
+    # calls it, from the history it would have had.
+    match_id = int(frame.index[-1])
+    match = frame.loc[match_id]
+    cutoff = pd.Timestamp(match["date"])
+    trained = block.loc[block["match_id"] == match_id].iloc[0]
+    ratings = fit_strength_ratings(frame[frame["date"] < cutoff], cutoff)
+    served = strength_features_from_ratings(ratings, match["home_team"], match["away_team"])
+
+    for column in STRENGTH_FEATURE_COLUMNS:
+        assert trained[column] == pytest.approx(served[column])
+
+
+def test_strength_features_are_point_in_time() -> None:
+    frame = _feature_frame()
+    baseline = build_strength_features(frame)
+
+    pivot = 20
+    changed = frame.copy()
+    changed.loc[pivot, "home_goals"] = 9
+    after = build_strength_features(changed)
+
+    # No row on or before the changed match may see it.
+    assert baseline.iloc[: pivot + 1].to_dict("records") == after.iloc[: pivot + 1].to_dict("records")
+    # Later rows must, or the assertion above proves nothing.
+    assert baseline.iloc[pivot + 1 :].to_dict("records") != after.iloc[pivot + 1 :].to_dict("records")
+
+
+def test_strength_features_use_documented_priors_for_cold_starts() -> None:
+    frame = _feature_frame()
+    ratings = fit_strength_ratings(frame, "2024-02-15")
+    alpha_attack = float(ratings.loc["Alpha", "attack"])
+    alpha_defence = float(ratings.loc["Alpha", "defence"])
+
+    features = strength_features_from_ratings(ratings, "Promoted United", "Alpha")
+
+    assert features["diff_strength_attack"] == pytest.approx(COLD_START_ATTACK - alpha_attack)
+    assert features["diff_strength_defence"] == pytest.approx(alpha_defence - COLD_START_DEFENCE)
+    assert features["strength_xg_for"] == pytest.approx(COLD_START_ATTACK * alpha_defence)
+    assert features["strength_xg_against"] == pytest.approx(alpha_attack * COLD_START_DEFENCE)

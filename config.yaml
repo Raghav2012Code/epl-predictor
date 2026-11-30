@@ -57,5 +57,11 @@ model:
   # 0.2084, 365d 0.2068): 365d wins. Falsy disables (uniform weights).
   recency_half_life_days: 365
   odds_mask_rate: 0.15
+  # Issue #69 opponent-strength differentials. Measured through the experiment
+  # harness against the incumbent receipt: Random Forest RPS +0.0005,
+  # Stacked +0.0000, XGBoost +0.0003, with every interval including zero.
+  # Rejected, so the block stays out of the production feature set. Flip to
+  # true to re-measure; the feature-count contract changes with it.
+  use_strength_features: false
   market_blend_grid_step: 0.05
   market_blend_max_weight: 0.50
