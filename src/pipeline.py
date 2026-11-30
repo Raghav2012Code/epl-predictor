@@ -229,8 +229,17 @@ class PremierLeaguePredictionPipeline:
         logger.info(f"      - Engineered dataset shape: {self.engineered_df.shape} ({len(self.feature_cols)} features).")
         return self
 
-    def train_and_evaluate(self, split_date_str: Optional[str] = None) -> Dict[str, Any]:
-        """Performs time-series cross-validation split, fits RF & XGBoost, and generates plots."""
+    def train_and_evaluate(
+        self,
+        split_date_str: Optional[str] = None,
+        receipt_dir: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Performs time-series cross-validation split, fits RF & XGBoost, and generates plots.
+
+        With ``receipt_dir`` set the run is measurement-only: the receipt is
+        written there, the incumbent serving artifacts, forecast exports,
+        visual diagnostics and the full-data refit are all left untouched.
+        """
         from src.config import get_split_date
 
         if split_date_str is None:
@@ -284,7 +293,12 @@ class PremierLeaguePredictionPipeline:
         # One generated receipt per training run: the measurement surface every
         # later experiment is judged against. No timestamps in compared fields;
         # a failed write fails the run rather than leaving the surface missing.
-        self.write_evaluation_receipt(folds, per_fold_metrics, split_date=split_date_str)
+        self.write_evaluation_receipt(
+            folds,
+            per_fold_metrics,
+            split_date=split_date_str,
+            path=os.path.join(receipt_dir, "evaluation_receipt.json") if receipt_dir else None,
+        )
 
         for _name, _m in self.metrics.items():
             logger.info(
@@ -293,6 +307,13 @@ class PremierLeaguePredictionPipeline:
                 f"Goal MAE: {_m['avg_goal_mae']:.3f}"
             )
         logger.info(f"      -> Best Performing Model Selected: {self.best_model_name} (lowest pooled RPS over {len(folds)} folds)")
+
+        if receipt_dir is not None:
+            logger.info(
+                "      - Measurement-only run: skipping diagnostic plots, the serving refit, "
+                "and all serving artifacts."
+            )
+            return self.metrics
 
         # Generate Matplotlib visualizations
         logger.info("[4/5] Generating Matplotlib diagnostic visualization suite...")

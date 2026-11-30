@@ -121,6 +121,20 @@ Kickoff times that are absent from the source schedule are shown as `TBC`; the p
 
 Invalid gameweeks and unknown clubs return a non-zero exit status. A cached checkpoint is used when available; pass `--retrain` to rebuild it.
 
+## Experiments
+
+One named configuration change per run, measured against the committed incumbent receipt:
+
+```powershell
+# Run a change in isolation and archive its delta report under models/experiments/
+.venv\Scripts\python.exe -m src.experiments run --name "wider blend grid" --set model.blend.max_weight=0.6 --offline
+
+# Diff two archived receipts without retraining
+.venv\Scripts\python.exe -m src.experiments diff --name "wider blend grid" --candidate models/experiments/wider-blend-grid/evaluation_receipt.json
+```
+
+Reports carry paired bootstrap intervals and the programme's decision rule (RPS must improve with an interval excluding zero; log loss may not regress by more than 0.005). Receipts built from different data snapshots, folds, or populations are refused rather than diffed.
+
 ## API
 
 ```powershell

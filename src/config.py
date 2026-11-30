@@ -8,8 +8,9 @@ falls back to defaults so offline/test environments keep working.
 from __future__ import annotations
 
 import os
+from contextlib import contextmanager
 from functools import lru_cache
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterator, List, Optional
 
 try:
     import yaml  # type: ignore
@@ -140,3 +141,42 @@ def reload_config() -> Dict[str, Any]:
     """Clears the cache (useful in tests) and reloads."""
     get_config.cache_clear()
     return get_config()
+
+
+@contextmanager
+def override_config(overrides: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
+    """Temporarily applies dotted-path overrides to the cached configuration.
+
+    The loader is ``lru_cache``-d, so the only reliable seam is the cached
+    dict itself: callers read it at call time. Apply overrides before
+    constructing the pipeline and do not nest or call ``reload_config``
+    inside the block.
+    """
+    config = get_config()
+    missing = object()
+    previous: Dict[tuple, Any] = {}
+    try:
+        for path, value in overrides.items():
+            keys = tuple(part for part in str(path).split(".") if part)
+            if not keys:
+                raise ValueError(f"Empty configuration path in override: {path!r}")
+            node = config
+            for key in keys[:-1]:
+                child = node.get(key)
+                if not isinstance(child, dict):
+                    raise ValueError(
+                        f"Cannot override {path!r}: {'.'.join(keys[:-1])} is not a section."
+                    )
+                node = child
+            previous[keys] = node.get(keys[-1], missing)
+            node[keys[-1]] = value
+        yield config
+    finally:
+        for keys, old_value in previous.items():
+            node = config
+            for key in keys[:-1]:
+                node = node[key]
+            if old_value is missing:
+                node.pop(keys[-1], None)
+            else:
+                node[keys[-1]] = old_value
