@@ -12,6 +12,7 @@ from src.models import (
     blend_market_probabilities,
     fit_goal_calibration,
     favor_outcome_from_proba,
+    select_calibration_method,
     train_stacked_ensemble,
 )
 
@@ -430,3 +431,49 @@ def test_evaluation_helpers_match_plot_inputs(tmp_path):
     assert len(payload["reliability"]["Stacked"]) == 3
     assert payload["goalError"]["residuals"] == list(range(-4, 5))
     assert payload["goalError"]["goals"] == list(range(0, 6))
+
+
+def _selection_losses(seed: int = 7, n: int = 78, shift: float = 0.0, noise: float = 0.02):
+    """Per-match RPS for an incumbent and one challenger, as selection sees it."""
+    generator = np.random.default_rng(seed)
+    incumbent = generator.uniform(0.15, 0.35, n)
+    challenger = incumbent + shift + generator.normal(0.0, noise, n)
+    return {"temperature": incumbent, "vector": challenger}
+
+
+def test_calibration_selection_keeps_the_incumbent_on_noise():
+    # ~78 rows: a challenger that is only noise-level better must not displace
+    # the incumbent, which is exactly the XGBoost/isotonic failure mode.
+    winner, evidence = select_calibration_method(_selection_losses(shift=-0.0005, noise=0.02))
+
+    assert winner == "temperature"
+    assert evidence["switched"] is False
+    assert evidence["challengers"]["vector"]["qualifies"] is False
+
+
+def test_calibration_selection_switches_on_a_real_improvement():
+    winner, evidence = select_calibration_method(_selection_losses(shift=-0.03, noise=0.005))
+
+    assert winner == "vector"
+    assert evidence["switched"] is True
+    assert evidence["challengers"]["vector"]["ci"][1] < 0.0
+
+
+def test_calibration_selection_never_promotes_a_worse_candidate():
+    winner, evidence = select_calibration_method(_selection_losses(shift=0.03, noise=0.005))
+
+    assert winner == "temperature"
+    assert evidence["challengers"]["vector"]["qualifies"] is False
+
+
+def test_calibration_selection_is_deterministic_and_skips_dead_candidates():
+    losses = _selection_losses(shift=-0.03, noise=0.005)
+    losses["isotonic"] = np.full(78, np.inf)
+    losses["sigmoid"] = np.array([0.1, 0.2])  # wrong length: ineligible
+
+    first = select_calibration_method(losses)
+    second = select_calibration_method(losses)
+
+    assert first == second
+    assert "isotonic" not in first[1]["challengers"]
+    assert "sigmoid" not in first[1]["challengers"]

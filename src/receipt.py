@@ -111,6 +111,7 @@ def _calibration_selection_block(
                 "fold": fold_no,
                 "method": entry.get("calibration_method"),
                 "selection_metric": entry.get("calibration_selection_metric"),
+                "selection": dict(entry.get("calibration_selection") or {}),
                 "params": dict(entry.get("calibration_params") or {}),
                 "scores": {
                     key: _optional_round(value)

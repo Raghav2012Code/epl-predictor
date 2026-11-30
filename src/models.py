@@ -122,6 +122,85 @@ def _rps_loss(probas: np.ndarray, y: np.ndarray) -> float:
     return float(ranked_probability_score(y, probas))
 
 
+def _row_rps_loss(probas: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Per-match RPS for [Away, Draw, Home]: the row form of ``_rps_loss``."""
+    from src.receipt import row_rps
+
+    return row_rps(np.asarray(probas, dtype=float), np.asarray(y, dtype=int))
+
+
+def select_calibration_method(
+    losses: Dict[str, np.ndarray],
+    *,
+    incumbent: str = "temperature",
+    seed: int = 42,
+    resamples: int = 2000,
+    ci_level: float = 0.95,
+) -> Tuple[str, Dict[str, Any]]:
+    """Keeps the incumbent unless a challenger clears a paired bootstrap.
+
+    Candidate selection runs on the inner score half of one fold -- roughly 78
+    rows -- where RPS gaps under ~0.002 are noise. Winner-take-all therefore
+    flips methods on nothing. A challenger now has to beat the incumbent with a
+    paired bootstrap interval that excludes zero: the same decision rule the
+    experiment harness (``src/experiments.py``) and the release gates use, so
+    the codebase has one doctrine instead of two.
+
+    ``losses`` maps method name to its per-match RPS on the same rows, in the
+    same order. Missing or non-finite candidates are ineligible, not penalised.
+    """
+    from src.receipt import bootstrap_interval
+
+    base = losses.get(incumbent)
+    evidence: Dict[str, Any] = {
+        "rule": "paired bootstrap vs the incumbent; switch only when the interval excludes zero",
+        "incumbent": incumbent,
+        "seed": int(seed),
+        "resamples": int(resamples),
+        "ci_level": float(ci_level),
+        "switched": False,
+        "challengers": {},
+    }
+    if base is None:
+        return incumbent, evidence
+
+    base = np.asarray(base, dtype=float).reshape(-1)
+    n = len(base)
+    if n == 0 or not np.all(np.isfinite(base)):
+        return incumbent, evidence
+
+    generator = np.random.default_rng(int(seed))
+    indices = generator.integers(0, n, size=(int(resamples), n), dtype=np.int64)
+    qualifying: List[Tuple[float, str]] = []
+    for method in CALIBRATION_METHODS:
+        if method == incumbent:
+            continue
+        candidate = losses.get(method)
+        if candidate is None:
+            continue
+        candidate = np.asarray(candidate, dtype=float).reshape(-1)
+        if candidate.shape != base.shape or not np.all(np.isfinite(candidate)):
+            continue
+        delta = candidate - base
+        low, high = bootstrap_interval(delta, indices, float(ci_level))
+        mean_delta = float(delta.mean())
+        qualifies = bool(high < 0.0)
+        evidence["challengers"][method] = {
+            "delta_rps": round(mean_delta, 6),
+            "ci": [round(float(low), 6), round(float(high), 6)],
+            "qualifies": qualifies,
+        }
+        if qualifies:
+            qualifying.append((mean_delta, method))
+
+    if not qualifying:
+        return incumbent, evidence
+
+    _, winner = min(qualifying)
+    evidence["switched"] = True
+    return winner, evidence
+
+
 def blend_market_probabilities(
     model_probas: np.ndarray,
     market_home_draw_away: np.ndarray,
@@ -526,6 +605,9 @@ class MatchPredictorModel:
         self.calibration_scores_nll: Dict[str, float] = {}
         self.calibration_temperature_curve: List[Dict[str, float]] = []
         self.calibration_selection_metric: str = "rps"
+        # Evidence behind the chosen method: the paired-bootstrap comparison
+        # that had to be cleared before the incumbent could be displaced.
+        self.calibration_selection: Dict[str, Any] = {}
         self.calibrated_classifier = None
         # Multiplicative bias correction for expected goals (fit on training
         # means): counters systematic under/over-prediction of Poisson means.
@@ -747,6 +829,7 @@ class MatchPredictorModel:
         self.calibrate_temperature(fit_X, fit_y)
         scores: Dict[str, float] = {name: float("inf") for name in CALIBRATION_METHODS}
         nll_scores: Dict[str, float] = {name: float("inf") for name in CALIBRATION_METHODS}
+        losses: Dict[str, np.ndarray] = {}
         params: Dict[str, Dict[str, Any]] = {
             "temperature": {"temperature": self.calibration_temperature}
         }
@@ -760,12 +843,14 @@ class MatchPredictorModel:
             )
             scores["temperature"] = _rps_loss(temperature_scored, score_y)
             nll_scores["temperature"] = _nll_loss(temperature_scored, score_y)
+            losses["temperature"] = _row_rps_loss(temperature_scored, score_y)
 
             try:
                 weights, intercept = fit_vector_scaling(fit_base, fit_y)
                 vector_scored = apply_vector_scaling(score_base, weights, intercept)
                 scores["vector"] = _rps_loss(vector_scored, score_y)
                 nll_scores["vector"] = _nll_loss(vector_scored, score_y)
+                losses["vector"] = _row_rps_loss(vector_scored, score_y)
                 params["vector"] = {"weights": weights, "intercept": intercept}
             except (ValueError, TypeError, RuntimeError) as exc:
                 logger.warning("Calibration method 'vector' unavailable: %s", exc)
@@ -784,6 +869,7 @@ class MatchPredictorModel:
                         scored = _base(score_X, clf=calibrated)
                         scores[method] = _rps_loss(scored, score_y)
                         nll_scores[method] = _nll_loss(scored, score_y)
+                        losses[method] = _row_rps_loss(scored, score_y)
                         candidates[method] = candidate
                         params[method] = {
                             "method": method,
@@ -795,7 +881,16 @@ class MatchPredictorModel:
                         # selection rather than a reduced one.
                         logger.warning("Calibration method %r unavailable: %s", method, exc)
 
-        winner = min(CALIBRATION_METHODS, key=lambda name: scores[name])
+        from src.config import get_config
+
+        eval_cfg = get_config().get("evaluation", {}) or {}
+        winner, selection = select_calibration_method(
+            losses,
+            seed=int(eval_cfg.get("bootstrap_seed", 42)),
+            resamples=int(eval_cfg.get("bootstrap_resamples", 2000)),
+            ci_level=float(eval_cfg.get("ci_level", 0.95)),
+        )
+        self.calibration_selection = selection
         self.calibration_method = winner
         self.calibration_scores = {key: float(value) for key, value in scores.items()}
         self.calibration_scores_nll = {key: float(value) for key, value in nll_scores.items()}
@@ -1282,6 +1377,7 @@ def _score_benchmark_model(
         "calibration_scores": getattr(model, "calibration_scores", {}),
         "calibration_scores_nll": getattr(model, "calibration_scores_nll", {}),
         "calibration_selection_metric": getattr(model, "calibration_selection_metric", "rps"),
+        "calibration_selection": getattr(model, "calibration_selection", {}),
         "calibration_params": getattr(model, "calibration_params", {}),
         "calibration_temperature_curve": getattr(model, "calibration_temperature_curve", []),
         "home_goal_correction": model.home_goal_correction,
