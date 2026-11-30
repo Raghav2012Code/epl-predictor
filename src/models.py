@@ -27,6 +27,15 @@ except ImportError:  # pragma: no cover - scikit-learn < 1.6
     FrozenEstimator = None  # type: ignore[assignment]
 from xgboost import XGBClassifier, XGBRegressor
 
+from src.logging_config import get_logger
+
+logger = get_logger(__name__)
+
+# Outcome calibration candidates, in tie-break order. Temperature and vector
+# scaling map the blended output; sigmoid and isotonic re-map the classifier
+# source through a prefit CalibratedClassifierCV.
+CALIBRATION_METHODS: Tuple[str, ...] = ("temperature", "vector", "sigmoid", "isotonic")
+
 
 def apply_temperature_scaling(probas: np.ndarray, t: float) -> np.ndarray:
     """Applies temperature scaling: softmax(log(p)/T) row-wise."""
@@ -36,6 +45,74 @@ def apply_temperature_scaling(probas: np.ndarray, t: float) -> np.ndarray:
     scaled -= scaled.max(axis=1, keepdims=True)
     exp = np.exp(scaled)
     return exp / exp.sum(axis=1, keepdims=True)
+
+
+def apply_vector_scaling(
+    probas: np.ndarray, weights, intercept
+) -> np.ndarray:
+    """Applies vector scaling: softmax(log(p) @ W.T + b) row-wise.
+
+    ``weights`` is the full class-by-class matrix of the multinomial logistic
+    map (a flat 3-vector is accepted as its diagonal, i.e. per-class scaling).
+    """
+    logp = np.log(np.clip(np.asarray(probas, dtype=float), 1e-15, 1.0))
+    w = np.asarray(weights, dtype=float)
+    b = np.asarray(intercept, dtype=float).reshape(-1)
+    if w.ndim == 1:
+        w = np.diag(w)
+    n_classes = logp.shape[1]
+    if w.shape != (n_classes, n_classes) or b.size != n_classes:
+        raise ValueError(
+            "Vector scaling needs a class-by-class weight matrix and one intercept per class."
+        )
+    scaled = logp @ w.T + b
+    scaled -= scaled.max(axis=1, keepdims=True)
+    exp = np.exp(scaled)
+    return exp / exp.sum(axis=1, keepdims=True)
+
+
+def fit_vector_scaling(probas: np.ndarray, y: np.ndarray) -> Tuple[List[List[float]], List[float]]:
+    """Fits the vector-scaling weight matrix and intercepts by log loss.
+
+    Vector scaling is a multinomial logistic map on the log-probabilities, so
+    the fit is scikit-learn's logistic regression with the log-probabilities
+    as features. L2 strength stays at the library default: the calibration
+    slice is a few dozen rows and a near-unregularized 9-parameter map overfits
+    it. A class absent from the slice keeps the identity map (zero weights,
+    zero intercept), which leaves its column untouched rather than inventing
+    mass for an outcome the slice never showed.
+    """
+    logp = np.log(np.clip(np.asarray(probas, dtype=float), 1e-15, 1.0))
+    labels = np.asarray(y, dtype=int)
+    n_classes = logp.shape[1]
+    weights = np.zeros((n_classes, n_classes))
+    intercept = np.zeros(n_classes)
+    if len(np.unique(labels)) < 2:
+        return weights.tolist(), intercept.tolist()
+    fitter = LogisticRegression(C=1.0, max_iter=2000, random_state=42)
+    fitter.fit(logp, labels)
+    coef = np.atleast_2d(fitter.coef_)
+    classes = np.asarray(fitter.classes_, dtype=int)
+    if coef.shape[0] == 1:
+        # Binary fit: the single row belongs to the non-reference class; the
+        # reference class keeps the identity map.
+        cls = int(classes[-1])
+        if 0 <= cls < n_classes:
+            weights[cls] = coef[0]
+            intercept[cls] = fitter.intercept_[0]
+        return weights.tolist(), intercept.tolist()
+    for row, cls in enumerate(classes):
+        if 0 <= int(cls) < n_classes:
+            weights[int(cls)] = coef[row]
+            intercept[int(cls)] = fitter.intercept_[row]
+    return weights.tolist(), intercept.tolist()
+
+
+def _nll_loss(probas: np.ndarray, y: np.ndarray) -> float:
+    """Mean multiclass negative log-likelihood for [Away, Draw, Home]."""
+    p = np.clip(np.asarray(probas, dtype=float), 1e-15, 1.0)
+    labels = np.asarray(y, dtype=int)
+    return float(-np.mean(np.log(p[np.arange(len(labels)), labels])))
 
 
 def _rps_loss(probas: np.ndarray, y: np.ndarray) -> float:
@@ -440,6 +517,15 @@ class MatchPredictorModel:
         self.calibration_temperature: float = 1.0
         self.calibration_method: str = "temperature"
         self.calibration_scores: Dict[str, float] = {}
+        # Chosen method's parameters (temperature, vector weights/intercept, or
+        # the prefit estimator's method) and the evidence behind the choice:
+        # RPS per candidate (the selection metric), NLL per candidate, and the
+        # RPS/NLL curve over the temperature grid, so an identity map is
+        # explained rather than assumed.
+        self.calibration_params: Dict[str, Any] = {}
+        self.calibration_scores_nll: Dict[str, float] = {}
+        self.calibration_temperature_curve: List[Dict[str, float]] = []
+        self.calibration_selection_metric: str = "rps"
         self.calibrated_classifier = None
         # Multiplicative bias correction for expected goals (fit on training
         # means): counters systematic under/over-prediction of Poisson means.
@@ -590,9 +676,11 @@ class MatchPredictorModel:
     def calibrate_temperature(self, X_val: pd.DataFrame, y_val: pd.Series) -> float:
         """Fits temperature scaling on validation blended probabilities.
 
-        Grid-searches T over the configured calibration grid to minimize
-        multi-class log-loss. Returns the fitted temperature and stores
-        it for inference.
+        Grid-searches T over the configured calibration grid to minimize RPS,
+        the same objective every other selection path uses, and records both
+        RPS and log loss at every grid point. An identity map (T = 1.0) is then
+        explained by its curve rather than assumed.
+        Returns the fitted temperature and stores it for inference.
         """
         probas = self.predict_outcome_proba(X_val, apply_temperature=False)
         y = np.asarray(y_val.values if hasattr(y_val, "values") else y_val, dtype=int)
@@ -605,14 +693,17 @@ class MatchPredictorModel:
         gstep = float(grid_cfg.get("calibration_grid_step", 0.05))
         best_t, best_rps = 1.0, float("inf")
         grid = np.arange(gmin, gmax + gstep / 2, gstep)
+        curve: List[Dict[str, float]] = []
         for t in [round(float(x), 2) for x in grid]:
-            scaled = apply_temperature_scaling(probas, t)
-            clipped = np.clip(scaled, eps, 1 - eps)
-            rps = _rps_loss(clipped, y)
+            scaled = np.clip(apply_temperature_scaling(probas, t), eps, 1 - eps)
+            rps = _rps_loss(scaled, y)
+            curve.append({"temperature": t, "rps": rps, "nll": _nll_loss(scaled, y)})
             if rps < best_rps:
                 best_rps, best_t = rps, t
         self.calibration_temperature = float(best_t)
+        self.calibration_temperature_curve = curve
         self.calibration_method = "temperature"
+        self.calibration_params = {"temperature": float(best_t)}
         self.calibrated_classifier = None
         return self.calibration_temperature
 
@@ -623,69 +714,94 @@ class MatchPredictorModel:
         X_eval: pd.DataFrame | None = None,
         y_eval: pd.Series | None = None,
     ) -> Dict[str, Any]:
-        """Compares temperature, sigmoid, and isotonic on disjoint slices."""
-        if self.classifier is None:
-            # Member-only models (the stacked ensemble) have no single
-            # classifier to wrap in a CalibratedClassifierCV, so temperature
-            # is the only applicable strategy. Score it on a disjoint half
-            # rather than recording a sentinel 0.0, which is indistinguishable
-            # from a perfect score once persisted to the checkpoint and served
-            # through /model-info.
-            fit_slice, score_slice = split_calibration_evaluation(len(X_cal))
-            fit_X = X_cal.iloc[fit_slice] if fit_slice.stop else X_cal
-            fit_y = y_cal.iloc[fit_slice] if fit_slice.stop else y_cal
-            score_X = X_cal.iloc[score_slice] if score_slice.start else X_cal
-            score_y = np.asarray(y_cal.iloc[score_slice] if score_slice.start else y_cal, dtype=int)
-            self.calibrate_temperature(fit_X, fit_y)
-            temperature_score = (
-                _rps_loss(self.predict_outcome_proba(score_X), score_y)
-                if len(score_y)
-                else float("inf")
-            )
-            self.calibration_method = "temperature"
-            self.calibration_scores = {
-                "temperature": float(temperature_score),
-                "sigmoid": float("inf"),
-                "isotonic": float("inf"),
-            }
-            return {"winner": "temperature", "scores": self.calibration_scores}
+        """Compares temperature, vector, sigmoid, and isotonic on disjoint slices.
 
-        # Keep candidate fitting and selection disjoint. The outer evaluation
-        # slice remains reserved for headline scoring by the caller.
+        Every candidate is fitted on the calibration half and scored on the
+        other half, so a win cannot be an artefact of fitting and scoring on
+        the same rows. Selection uses RPS -- the documented production metric --
+        and the log loss of each candidate is recorded alongside, so a candidate
+        that improves RPS while costing log loss (or vice versa) is visible in
+        the receipt instead of hidden. The outer evaluation slice stays reserved
+        for headline scoring by the caller.
+        """
         fit_slice, score_slice = split_calibration_evaluation(len(X_cal))
         fit_X = X_cal.iloc[fit_slice] if fit_slice.stop else X_cal
-        fit_y = y_cal.iloc[fit_slice] if fit_slice.stop else y_cal
+        fit_y = np.asarray(y_cal.iloc[fit_slice] if fit_slice.stop else y_cal, dtype=int)
         score_X = X_cal.iloc[score_slice] if score_slice.start else X_cal
         score_y = np.asarray(y_cal.iloc[score_slice] if score_slice.start else y_cal, dtype=int)
-        raw_sources = self._source_probas(score_X)
+
         w_clf, w_poiss, w_sup = blend_weights()
 
-        def _blend(clf):
-            blended = w_clf * clf + w_poiss * raw_sources["poisson"] + w_sup * raw_sources["supremacy"]
-            return blended / blended.sum(axis=1, keepdims=True)
+        def _base(X: pd.DataFrame, clf: np.ndarray | None = None) -> np.ndarray:
+            """Blended, market-adjusted probabilities before any calibration."""
+            if self.classifier is None:
+                # Member-only models (the stacked ensemble) blend internally,
+                # so their uncalibrated output already is the base.
+                return self.predict_outcome_proba(X, apply_temperature=False)
+            sources = self._source_probas(X)
+            classifier = sources["clf"] if clf is None else clf
+            blended = w_clf * classifier + w_poiss * sources["poisson"] + w_sup * sources["supremacy"]
+            blended = blended / blended.sum(axis=1, keepdims=True)
+            return self._apply_market_blend(blended, X)
 
         self.calibrate_temperature(fit_X, fit_y)
-        temperature_base = self._apply_market_blend(_blend(raw_sources["clf"]), score_X)
-        scores = {"temperature": _rps_loss(apply_temperature_scaling(temperature_base, self.calibration_temperature), score_y)}
-        candidates = {}
-        for method in ("sigmoid", "isotonic"):
-            try:
-                candidate = _build_prefit_calibrator(self.classifier, method)
-                candidate.fit(fit_X, fit_y)
-                calibrated = align_probas(candidate.classes_, candidate.predict_proba(score_X))
-                scores[method] = _rps_loss(self._apply_market_blend(_blend(calibrated), score_X), score_y)
-                candidates[method] = candidate
-            except (ValueError, TypeError, RuntimeError) as exc:
-                # Log rather than swallow: a dead candidate silently narrows
-                # calibration to temperature only, which reads as a successful
-                # selection rather than a reduced one.
-                logger.warning("Calibration method %r unavailable: %s", method, exc)
-                scores[method] = float("inf")
+        scores: Dict[str, float] = {name: float("inf") for name in CALIBRATION_METHODS}
+        nll_scores: Dict[str, float] = {name: float("inf") for name in CALIBRATION_METHODS}
+        params: Dict[str, Dict[str, Any]] = {
+            "temperature": {"temperature": self.calibration_temperature}
+        }
+        candidates: Dict[str, Any] = {}
 
-        winner = min(("temperature", "sigmoid", "isotonic"), key=lambda name: scores[name])
+        if len(score_y):
+            fit_base = _base(fit_X)
+            score_base = _base(score_X)
+            temperature_scored = apply_temperature_scaling(
+                score_base, self.calibration_temperature
+            )
+            scores["temperature"] = _rps_loss(temperature_scored, score_y)
+            nll_scores["temperature"] = _nll_loss(temperature_scored, score_y)
+
+            try:
+                weights, intercept = fit_vector_scaling(fit_base, fit_y)
+                vector_scored = apply_vector_scaling(score_base, weights, intercept)
+                scores["vector"] = _rps_loss(vector_scored, score_y)
+                nll_scores["vector"] = _nll_loss(vector_scored, score_y)
+                params["vector"] = {"weights": weights, "intercept": intercept}
+            except (ValueError, TypeError, RuntimeError) as exc:
+                logger.warning("Calibration method 'vector' unavailable: %s", exc)
+
+            if self.classifier is not None:
+                # Prefit mappings re-calibrate the classifier source only;
+                # member-only models (the stacked ensemble) have no single
+                # classifier to wrap, so they stay output-space maps.
+                for method in ("sigmoid", "isotonic"):
+                    try:
+                        candidate = _build_prefit_calibrator(self.classifier, method)
+                        candidate.fit(fit_X, fit_y)
+                        calibrated = align_probas(
+                            candidate.classes_, candidate.predict_proba(score_X)
+                        )
+                        scored = _base(score_X, clf=calibrated)
+                        scores[method] = _rps_loss(scored, score_y)
+                        nll_scores[method] = _nll_loss(scored, score_y)
+                        candidates[method] = candidate
+                        params[method] = {
+                            "method": method,
+                            "estimator": "CalibratedClassifierCV",
+                        }
+                    except (ValueError, TypeError, RuntimeError) as exc:
+                        # Log rather than swallow: a dead candidate silently
+                        # narrows calibration, which reads as a successful
+                        # selection rather than a reduced one.
+                        logger.warning("Calibration method %r unavailable: %s", method, exc)
+
+        winner = min(CALIBRATION_METHODS, key=lambda name: scores[name])
         self.calibration_method = winner
         self.calibration_scores = {key: float(value) for key, value in scores.items()}
+        self.calibration_scores_nll = {key: float(value) for key, value in nll_scores.items()}
+        self.calibration_selection_metric = "rps"
         self.calibrated_classifier = candidates.get(winner)
+        self.calibration_params = dict(params.get(winner) or {})
         return {"winner": winner, "scores": self.calibration_scores}
 
     @staticmethod
@@ -791,6 +907,12 @@ class MatchPredictorModel:
         blended = self._apply_market_blend(blended, X)
         if apply_temperature and self.calibration_method == "temperature" and self.calibration_temperature != 1.0:
             blended = apply_temperature_scaling(blended, self.calibration_temperature)
+        elif apply_temperature and self.calibration_method == "vector" and self.calibration_params.get("weights"):
+            blended = apply_vector_scaling(
+                blended,
+                self.calibration_params["weights"],
+                self.calibration_params["intercept"],
+            )
         return blended
 
     def predict_expected_goals(self, X: pd.DataFrame, apply_correction: bool = True) -> Tuple[np.ndarray, np.ndarray]:
@@ -909,6 +1031,7 @@ class MatchPredictorModel:
             "calibration_temperature": self.calibration_temperature,
             "calibration_method": self.calibration_method,
             "calibration_scores": self.calibration_scores,
+            "calibration_params": self.calibration_params,
             "calibrated_classifier": self.calibrated_classifier,
             "home_goal_correction": self.home_goal_correction,
             "away_goal_correction": self.away_goal_correction,
@@ -945,6 +1068,7 @@ class MatchPredictorModel:
         instance.calibration_temperature = float(payload.get("calibration_temperature", 1.0))
         instance.calibration_method = payload.get("calibration_method", "temperature")
         instance.calibration_scores = dict(payload.get("calibration_scores", {}))
+        instance.calibration_params = dict(payload.get("calibration_params", {}))
         instance.calibrated_classifier = payload.get("calibrated_classifier")
         instance.home_goal_correction = float(payload.get("home_goal_correction", 1.0))
         instance.away_goal_correction = float(payload.get("away_goal_correction", 1.0))
@@ -1156,6 +1280,10 @@ def _score_benchmark_model(
         "calibration_temperature": model.calibration_temperature,
         "calibration_method": getattr(model, "calibration_method", "temperature"),
         "calibration_scores": getattr(model, "calibration_scores", {}),
+        "calibration_scores_nll": getattr(model, "calibration_scores_nll", {}),
+        "calibration_selection_metric": getattr(model, "calibration_selection_metric", "rps"),
+        "calibration_params": getattr(model, "calibration_params", {}),
+        "calibration_temperature_curve": getattr(model, "calibration_temperature_curve", []),
         "home_goal_correction": model.home_goal_correction,
         "away_goal_correction": model.away_goal_correction,
         "scoreline_theta": model.scoreline_theta,
@@ -1246,6 +1374,10 @@ class EloPoissonModel:
         self.calibration_temperature: float = 1.0
         self.calibration_method: str = "temperature"
         self.calibration_scores: Dict[str, float] = {}
+        self.calibration_params: Dict[str, Any] = {}
+        self.calibration_scores_nll: Dict[str, float] = {}
+        self.calibration_temperature_curve: List[Dict[str, float]] = []
+        self.calibration_selection_metric: str = "rps"
         self.home_goal_correction: float = 1.0
         self.away_goal_correction: float = 1.0
         self.market_blend_weight: float = 0.0
@@ -1384,6 +1516,10 @@ class StackedEnsembleModel(MatchPredictorModel):
         self.calibration_temperature: float = 1.0
         self.calibration_method: str = "temperature"
         self.calibration_scores: Dict[str, float] = {}
+        self.calibration_params: Dict[str, Any] = {}
+        self.calibration_scores_nll: Dict[str, float] = {}
+        self.calibration_temperature_curve: List[Dict[str, float]] = []
+        self.calibration_selection_metric: str = "rps"
         self.home_goal_correction: float = 1.0
         self.away_goal_correction: float = 1.0
         self.scoreline_theta, self.scoreline_dispersion = get_scoreline_defaults()
@@ -1419,6 +1555,12 @@ class StackedEnsembleModel(MatchPredictorModel):
         blended = self._apply_market_blend(blended, X)
         if apply_temperature and self.calibration_method == "temperature" and self.calibration_temperature != 1.0:
             blended = apply_temperature_scaling(blended, self.calibration_temperature)
+        elif apply_temperature and self.calibration_method == "vector" and self.calibration_params.get("weights"):
+            blended = apply_vector_scaling(
+                blended,
+                self.calibration_params["weights"],
+                self.calibration_params["intercept"],
+            )
         return blended
 
     def predict_expected_goals(self, X: pd.DataFrame, apply_correction: bool = True) -> Tuple[np.ndarray, np.ndarray]:
@@ -1468,6 +1610,7 @@ class StackedEnsembleModel(MatchPredictorModel):
             "calibration_temperature": self.calibration_temperature,
             "calibration_method": self.calibration_method,
             "calibration_scores": self.calibration_scores,
+            "calibration_params": self.calibration_params,
             "home_goal_correction": self.home_goal_correction,
             "away_goal_correction": self.away_goal_correction,
             "scoreline_theta": self.scoreline_theta,
@@ -1492,6 +1635,7 @@ class StackedEnsembleModel(MatchPredictorModel):
         instance.calibration_temperature = float(payload.get("calibration_temperature", 1.0))
         instance.calibration_method = payload.get("calibration_method", "temperature")
         instance.calibration_scores = dict(payload.get("calibration_scores", {}))
+        instance.calibration_params = dict(payload.get("calibration_params", {}))
         instance.home_goal_correction = float(payload.get("home_goal_correction", 1.0))
         instance.away_goal_correction = float(payload.get("away_goal_correction", 1.0))
         _theta, _dispersion = get_scoreline_defaults()

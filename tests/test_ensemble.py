@@ -102,8 +102,8 @@ def test_calibration_upgrade_compares_methods_and_persists_winner():
 
     result = model.calibrate_outcome(val[cols], val["target_outcome"])
 
-    assert result["winner"] in {"temperature", "sigmoid", "isotonic"}
-    assert set(result["scores"]) == {"temperature", "sigmoid", "isotonic"}
+    assert result["winner"] in {"temperature", "vector", "sigmoid", "isotonic"}
+    assert set(result["scores"]) == {"temperature", "vector", "sigmoid", "isotonic"}
     assert model.calibration_method == result["winner"]
     assert np.allclose(model.predict_outcome_proba(val[cols]).sum(axis=1), 1.0)
 
@@ -116,6 +116,7 @@ def test_all_three_calibration_candidates_are_actually_evaluated():
     broad `except` turned that into an `inf` score, so sigmoid and isotonic
     were unreachable and "compares three strategies" was never true. Asserting
     only that the winner is one of three names passes even when two are dead.
+    Vector scaling joined the candidate set afterwards; it is checked here too.
     """
     train, val, cols = _frames()
     model = MatchPredictorModel("rf").fit(
@@ -124,7 +125,7 @@ def test_all_three_calibration_candidates_are_actually_evaluated():
 
     scores = model.calibrate_outcome(val[cols], val["target_outcome"])["scores"]
 
-    for method in ("sigmoid", "isotonic"):
+    for method in ("vector", "sigmoid", "isotonic"):
         assert np.isfinite(scores[method]), f"{method} calibration was not evaluated"
         assert scores[method] > 0.0
 
@@ -197,6 +198,77 @@ def test_calibration_method_round_trips_in_checkpoint(tmp_path):
 
     loaded = MatchPredictorModel.load(str(path))
     assert loaded.calibration_method == model.calibration_method
+    # The parameters behind the method must survive too, or a reloaded model
+    # silently serves an uncalibrated map under a calibrated method name.
+    assert loaded.calibration_params == model.calibration_params
+    assert np.allclose(
+        loaded.predict_outcome_proba(val[cols]),
+        model.predict_outcome_proba(val[cols]),
+    )
+
+
+def test_vector_scaling_fits_and_identity_weights_are_a_no_op():
+    from src.models import apply_vector_scaling, fit_vector_scaling
+
+    rng = np.random.RandomState(3)
+    logits = rng.randn(400, 3) * 3.0
+    probas = np.exp(logits - logits.max(axis=1, keepdims=True))
+    probas = probas / probas.sum(axis=1, keepdims=True)
+    y = rng.randint(0, 3, size=400)
+
+    def _nll(p):
+        return float(-np.mean(np.log(np.clip(p[np.arange(len(y)), y], 1e-15, 1.0))))
+
+    weights, intercept = fit_vector_scaling(probas, y)
+    assert np.asarray(weights).shape == (3, 3)
+    assert len(intercept) == 3
+    scaled = apply_vector_scaling(probas, weights, intercept)
+    assert np.allclose(scaled.sum(axis=1), 1.0)
+    assert _nll(scaled) < _nll(probas)
+    np.testing.assert_allclose(
+        apply_vector_scaling(probas, np.eye(3), [0.0, 0.0, 0.0]), probas
+    )
+
+
+def test_calibration_params_describe_the_chosen_method():
+    train, val, cols = _frames()
+    model = MatchPredictorModel("rf").fit(
+        train[cols], train["target_outcome"], train["target_home_goals"], train["target_away_goals"]
+    )
+
+    winner = model.calibrate_outcome(val[cols], val["target_outcome"])["winner"]
+
+    params = model.calibration_params
+    if winner == "temperature":
+        assert params == {"temperature": model.calibration_temperature}
+    elif winner == "vector":
+        assert np.asarray(params["weights"]).shape == (3, 3)
+        assert len(params["intercept"]) == 3
+    else:
+        assert params["method"] == winner
+    assert model.calibration_selection_metric == "rps"
+    assert set(model.calibration_scores_nll) == {"temperature", "vector", "sigmoid", "isotonic"}
+    # The curve is the evidence for the temperature grid, identity included.
+    curve = model.calibration_temperature_curve
+    assert any(abs(point["temperature"] - 1.0) < 1e-9 for point in curve)
+    assert all(point["nll"] > 0.0 and point["rps"] > 0.0 for point in curve)
+
+
+def test_a_vector_winner_is_applied_to_predictions():
+    train, val, cols = _frames()
+    model = MatchPredictorModel("rf").fit(
+        train[cols], train["target_outcome"], train["target_home_goals"], train["target_away_goals"]
+    )
+    raw = model.predict_outcome_proba(val[cols], apply_temperature=False)
+
+    # A 0.5 weight is a temperature-2 style flattening: a real map, so the
+    # served probabilities must move off the uncalibrated base.
+    model.calibration_method = "vector"
+    model.calibration_params = {"weights": [0.5, 0.5, 0.5], "intercept": [0.0, 0.0, 0.0]}
+    applied = model.predict_outcome_proba(val[cols])
+
+    assert not np.allclose(applied, raw)
+    assert np.allclose(applied.sum(axis=1), 1.0)
 
 
 def test_reliability_curves_render(tmp_path):
@@ -253,6 +325,20 @@ def test_stacked_save_load_dispatch_and_refit(tmp_path):
                        val["target_home_goals"], val["target_away_goals"])
     assert np.array_equal(refit.meta.coef_, before)
     assert refit.is_fitted
+
+    # The calibration choice and its parameters must survive a stacked
+    # checkpoint too: member-only models pick from the output-space maps.
+    refit.calibrate_outcome(val[cols], val["target_outcome"])
+    second_path = str(tmp_path / "stacked_calibrated.joblib")
+    refit.save(second_path)
+    reloaded = MatchPredictorModel.load(second_path)
+    assert isinstance(reloaded, StackedEnsembleModel)
+    assert reloaded.calibration_method == refit.calibration_method
+    assert reloaded.calibration_params == refit.calibration_params
+    assert np.allclose(
+        reloaded.predict_outcome_proba(val[cols]),
+        refit.predict_outcome_proba(val[cols]),
+    )
 
 
 def test_probas_stay_three_columns_on_degenerate_slices():
