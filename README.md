@@ -44,7 +44,7 @@ The current generated benchmark is held out after a time-series split at 2024-01
 
 These figures are transcribed from `models/metrics.json`, which is the generated source of truth. If the two ever disagree, the metrics file is correct and this table is stale. Scoreline KL (natural log, 6x6 grid capped at 5 goals, lower is better) and Variety (share of argmax picks outside the four most frequent predicted scorelines, higher means more varied) are measured on the held-out evaluation tail (158 matches).
 
-Production is selected by Ranked Probability Score (lower is better): the proper scoring rule for ordered Home/Draw/Away outcomes. Selection uses pooled RPS across three rolling-origin folds (Random Forest 0.1974, Stacked 0.1981, XGBoost 0.1994; pooled metrics and their confidence intervals live in `models/evaluation_receipt.json`); the table above headlines the most recent fold. Random Forest leads on pooled RPS. It is not ahead everywhere: XGBoost and Stacked share the lower goal MAE (0.87 against 0.89).
+Production is selected by Ranked Probability Score (lower is better): the proper scoring rule for ordered Home/Draw/Away outcomes. Selection uses pooled RPS across three rolling-origin folds (Random Forest 0.1974, Stacked 0.1996, XGBoost 0.1994; pooled metrics and their confidence intervals live in `models/evaluation_receipt.json`); the table above headlines the most recent fold. Random Forest leads on pooled RPS. It is not ahead everywhere: XGBoost and Stacked share the lower goal MAE (0.87 against 0.89).
 
 These are validation measurements, not a promise of future accuracy. Exact scorelines are especially uncertain; probabilities should be read as distributions.
 

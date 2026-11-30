@@ -111,9 +111,9 @@
         "avg_goal_mae": 0.9067
       },
       "Stacked": {
-        "rps": 0.1981,
-        "log_loss": 0.9794,
-        "accuracy": 0.5074,
+        "rps": 0.1996,
+        "log_loss": 0.9856,
+        "accuracy": 0.5137,
         "avg_goal_mae": 0.9047
       }
     }

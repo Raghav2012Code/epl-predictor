@@ -12,7 +12,7 @@ Phases 0 through 8 are implemented in the current release candidate. The product
 | XGBoost | 0.2109 | 50.6% | 0.87 | 10.1708 | 20.9% | Benchmark |
 | Stacked | 0.2077 | 50.0% | 0.87 | 8.4604 | 24.7% | Benchmark |
 
-These are time-ordered validation results, not a guarantee of future match accuracy. The dashboard distinguishes recorded scores from projected fixtures; projected fixtures must never be presented as observed results. Scoreline quality (KL divergence vs empirical scorelines and argmax-variety) is measured on the held-out evaluation tail (158 matches) and transcribed from `models/metrics.json`. Production follows pooled RPS across three rolling-origin folds (Random Forest 0.1974, Stacked 0.1981, XGBoost 0.1994); the table headlines the most recent fold.
+These are time-ordered validation results, not a guarantee of future match accuracy. The dashboard distinguishes recorded scores from projected fixtures; projected fixtures must never be presented as observed results. Scoreline quality (KL divergence vs empirical scorelines and argmax-variety) is measured on the held-out evaluation tail (158 matches) and transcribed from `models/metrics.json`. Production follows pooled RPS across three rolling-origin folds (Random Forest 0.1974, Stacked 0.1996, XGBoost 0.1994); the table headlines the most recent fold.
 
 ## Completed phases
 

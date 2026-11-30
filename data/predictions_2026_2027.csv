@@ -79,303 +79,303 @@ gameweek,date,time,home_team,away_team,home_win_prob,draw_prob,away_win_prob,pre
 8,2026-10-25,14:00,Manchester United,Bournemouth,47.5,26.0,26.5,Home Win,1 - 0,1,0,0 - 3,Played,1 - 0,10.3,1 - 1,12.3,2 - 1,9.6
 8,2026-10-25,14:00,Hull,Brentford,35.3,28.2,36.5,Draw,1 - 1,1,1,1 - 1,Played,1 - 1,13.7,0 - 1,10.4,0 - 0,9.4
 8,2026-10-25,16:30,Sunderland,Leeds,35.7,23.7,40.6,Draw,1 - 1,1,1,0 - 0,Played,1 - 1,13.9,0 - 1,10.5,0 - 0,10.0
-9,2026-10-31,12:30,Chelsea,Manchester United,45.4,30.3,24.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.0,1 - 1,13.1,2 - 1,9.2
-9,2026-10-31,15:00,Manchester City,Brighton,60.4,21.5,18.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,9.0,2 - 0,8.6
-9,2026-10-31,TBC,Bournemouth,Leeds,50.7,23.7,25.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,11.7,2 - 0,9.9
-9,2026-10-31,TBC,Coventry,Sunderland,33.6,29.4,37.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.0,1 - 2,9.4,0 - 1,8.3
-9,2026-10-31,TBC,Hull,Ipswich,45.2,27.2,27.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.9,1 - 1,13.7,0 - 0,11.0
-9,2026-10-31,TBC,Brentford,Nottingham Forest,41.8,28.7,29.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.3,1 - 1,13.1,2 - 1,9.0
-9,2026-10-31,17:30,Tottenham,Crystal Palace,48.4,27.8,23.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.3,1 - 1,13.1,2 - 0,9.6
-9,2026-11-01,14:00,Aston Villa,Fulham,52.7,23.2,24.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.3,1 - 0,9.4
-9,2026-11-01,16:30,Liverpool,Arsenal,43.3,24.1,32.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.0,1 - 1,10.9,1 - 2,7.6
-9,2026-11-02,20:00,Newcastle,Everton,37.8,28.1,34.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.8,2 - 1,8.3,1 - 2,8.3
-10,2026-11-07,15:00,Arsenal,Hull,61.3,21.3,17.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.0,2 - 0,9.4
-10,2026-11-07,TBC,Nottingham Forest,Manchester City,28.9,27.9,43.2,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.9,1 - 1,12.8,1 - 2,9.4
-10,2026-11-07,TBC,Leeds,Tottenham,44.9,27.5,27.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.1,1 - 1,13.4,2 - 1,8.7
-10,2026-11-07,TBC,Fulham,Newcastle,48.1,27.7,24.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,12.8,2 - 1,9.4
-10,2026-11-07,TBC,Everton,Coventry,55.6,23.9,20.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.4,1 - 1,11.3,2 - 0,11.2
-10,2026-11-07,TBC,Crystal Palace,Liverpool,27.7,24.0,48.3,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.6,1 - 1,13.4,0 - 0,8.9
-10,2026-11-07,TBC,Sunderland,Chelsea,36.9,27.5,35.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,1 - 0,9.8,0 - 1,8.8
-10,2026-11-07,TBC,Ipswich,Bournemouth,39.4,24.6,36.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,2 - 1,8.5,1 - 2,8.3
-10,2026-11-07,TBC,Brighton,Brentford,44.7,27.4,27.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.3,1 - 1,12.9,2 - 1,9.2
-10,2026-11-07,TBC,Manchester United,Aston Villa,48.1,23.4,28.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,12.1,1 - 0,9.1
-11,2026-11-21,15:00,Chelsea,Leeds,46.6,25.1,28.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.1,1 - 1,12.3,2 - 1,9.6
-11,2026-11-21,TBC,Manchester City,Fulham,57.9,22.3,19.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,10.0,1 - 1,10.3,2 - 0,9.9
-11,2026-11-21,TBC,Aston Villa,Sunderland,52.9,26.4,20.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.8,1 - 1,11.8,2 - 0,10.1
-11,2026-11-21,TBC,Liverpool,Manchester United,51.3,27.6,21.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,12.4,2 - 1,9.6
-11,2026-11-21,TBC,Hull,Brighton,35.7,25.0,39.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,1 - 2,9.2,0 - 1,8.9
-11,2026-11-21,TBC,Bournemouth,Nottingham Forest,46.8,28.8,24.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.3,1 - 1,13.2,0 - 0,9.6
-11,2026-11-21,TBC,Tottenham,Ipswich,53.4,26.5,20.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.2,1 - 1,11.6,2 - 0,11.3
-11,2026-11-21,TBC,Brentford,Everton,42.3,30.1,27.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.7,1 - 1,13.1,2 - 1,9.1
-11,2026-11-21,TBC,Coventry,Crystal Palace,32.1,28.4,39.5,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.6,1 - 1,11.4,0 - 1,8.1
-11,2026-11-21,TBC,Newcastle,Arsenal,39.1,23.2,37.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.5,2 - 1,8.9,1 - 2,7.8
-12,2026-11-28,15:00,Leeds,Coventry,54.1,26.2,19.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,12.2,2 - 0,10.3
-12,2026-11-28,TBC,Ipswich,Aston Villa,37.0,25.0,38.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.1,1 - 2,8.4,2 - 1,8.4
-12,2026-11-28,TBC,Arsenal,Manchester City,49.2,25.9,24.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,11.6,1 - 0,7.7
-12,2026-11-28,TBC,Manchester United,Brentford,41.5,23.8,34.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.4,2 - 1,8.9,1 - 0,8.2
-12,2026-11-28,TBC,Everton,Liverpool,34.1,27.0,38.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,11.7,1 - 0,11.6
-12,2026-11-28,TBC,Fulham,Bournemouth,40.9,31.0,28.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,13.8,0 - 0,10.1
-12,2026-11-28,TBC,Nottingham Forest,Chelsea,35.5,29.1,35.4,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.3,0 - 0,13.7,1 - 0,13.0
-12,2026-11-28,TBC,Brighton,Newcastle,49.0,28.3,22.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.0,1 - 1,11.6,2 - 1,9.8
-12,2026-11-28,TBC,Sunderland,Tottenham,42.7,24.8,32.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.4,1 - 1,13.5,0 - 1,9.1
-12,2026-11-28,TBC,Crystal Palace,Hull,50.5,21.1,28.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,11.7,2 - 0,10.8
-13,2026-12-02,20:00,Tottenham,Fulham,40.2,27.9,31.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.8,1 - 1,13.3,2 - 1,8.7
-13,2026-12-02,TBC,Liverpool,Sunderland,56.1,25.2,18.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,11.5,2 - 0,10.2
-13,2026-12-02,TBC,Hull,Nottingham Forest,36.7,28.8,34.5,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.9,0 - 1,11.2,0 - 0,10.4
-13,2026-12-02,TBC,Chelsea,Crystal Palace,48.4,28.9,22.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.8,1 - 1,13.1,2 - 0,9.3
-13,2026-12-02,TBC,Aston Villa,Everton,47.7,27.0,25.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,12.6,2 - 1,9.5
-13,2026-12-02,TBC,Brentford,Arsenal,31.8,25.9,42.3,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.5,1 - 1,13.1,1 - 2,8.8
-13,2026-12-02,TBC,Coventry,Ipswich,37.6,25.3,37.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.1,0 - 1,9.1,1 - 2,8.7
-13,2026-12-02,TBC,Manchester City,Leeds,60.6,21.7,17.7,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.9,1 - 1,10.3,1 - 0,10.1
-13,2026-12-02,TBC,Newcastle,Manchester United,38.8,28.8,32.4,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.4,1 - 0,9.3,0 - 1,9.1
-13,2026-12-02,TBC,Bournemouth,Brighton,41.7,23.4,34.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,1 - 0,10.1,0 - 0,8.9
-14,2026-12-05,15:00,Tottenham,Arsenal,31.7,26.5,41.8,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.2,1 - 1,11.8,0 - 1,7.7
-14,2026-12-05,TBC,Manchester United,Coventry,57.4,22.1,20.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.2,2 - 0,9.4
-14,2026-12-05,TBC,Leeds,Ipswich,51.5,27.9,20.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.3,1 - 1,12.8,2 - 1,9.4
-14,2026-12-05,TBC,Newcastle,Sunderland,41.6,29.0,29.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.5,1 - 1,12.8,1 - 0,8.3
-14,2026-12-05,TBC,Chelsea,Liverpool,42.0,26.1,31.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.9,1 - 1,12.8,1 - 0,8.9
-14,2026-12-05,TBC,Brentford,Manchester City,33.5,25.6,40.9,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.0,1 - 1,13.5,0 - 0,8.8
-14,2026-12-05,TBC,Bournemouth,Hull,51.1,25.1,23.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.1,1 - 1,11.6,2 - 0,11.3
-14,2026-12-05,TBC,Aston Villa,Crystal Palace,51.5,28.1,20.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,12.5,2 - 0,10.0
-14,2026-12-05,TBC,Nottingham Forest,Brighton,36.0,28.0,36.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.1,0 - 0,10.9,0 - 1,10.8
-14,2026-12-05,TBC,Everton,Fulham,42.8,24.3,32.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.1,1 - 1,14.0,0 - 0,11.1
-15,2026-12-12,15:00,Sunderland,Nottingham Forest,35.7,28.6,35.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,11.8,0 - 1,11.7
-15,2026-12-12,TBC,Crystal Palace,Manchester United,28.0,27.8,44.2,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.3,1 - 1,13.7,0 - 0,9.9
-15,2026-12-12,TBC,Hull,Tottenham,40.2,26.2,33.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,1 - 0,9.5,0 - 1,9.2
-15,2026-12-12,TBC,Brighton,Everton,48.8,29.2,22.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.1,1 - 1,12.4,2 - 0,10.5
-15,2026-12-12,TBC,Ipswich,Newcastle,43.0,25.7,31.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.4,1 - 1,10.9,1 - 2,7.0
-15,2026-12-12,TBC,Coventry,Aston Villa,25.9,25.0,49.1,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.8,1 - 1,11.0,0 - 2,8.6
-15,2026-12-12,TBC,Arsenal,Bournemouth,54.2,24.4,21.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.9,1 - 0,9.5
-15,2026-12-12,TBC,Manchester City,Chelsea,50.8,25.1,24.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.3,1 - 0,9.2
-15,2026-12-12,TBC,Liverpool,Leeds,55.5,23.7,20.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,10.0,1 - 1,10.8,2 - 0,9.8
-15,2026-12-12,TBC,Fulham,Brentford,38.7,30.5,30.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.6,1 - 1,13.7,0 - 0,9.6
-16,2026-12-19,15:00,Leeds,Fulham,42.9,27.7,29.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.9,1 - 1,13.9,0 - 0,10.2
-16,2026-12-19,TBC,Brighton,Ipswich,53.8,26.0,20.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,11.2,2 - 0,10.4
-16,2026-12-19,TBC,Nottingham Forest,Everton,37.4,30.0,32.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,12.2,1 - 0,11.8
-16,2026-12-19,TBC,Brentford,Newcastle,46.4,25.8,27.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,12.2,2 - 1,9.7
-16,2026-12-19,TBC,Manchester City,Hull,58.9,23.0,18.1,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,11.1,1 - 0,10.1,1 - 1,10.1
-16,2026-12-19,TBC,Sunderland,Crystal Palace,42.6,28.2,29.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.0,1 - 1,13.7,0 - 0,10.2
-16,2026-12-19,TBC,Bournemouth,Coventry,53.6,25.5,20.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,11.8,2 - 0,10.7
-16,2026-12-19,TBC,Arsenal,Manchester United,56.7,24.2,19.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.7,1 - 0,9.7
-16,2026-12-19,TBC,Liverpool,Tottenham,57.6,24.0,18.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,10.0,1 - 1,10.5,2 - 0,9.9
-16,2026-12-19,TBC,Chelsea,Aston Villa,44.3,25.7,30.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.8,1 - 1,13.3,2 - 1,8.9
-17,2026-12-26,15:00,Aston Villa,Leeds,53.9,22.8,23.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,11.2,2 - 0,10.4
-17,2026-12-26,TBC,Manchester United,Nottingham Forest,47.4,24.2,28.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,12.1,1 - 0,9.0
-17,2026-12-26,TBC,Crystal Palace,Arsenal,25.7,23.3,51.0,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.5,1 - 1,12.6,1 - 2,9.5
-17,2026-12-26,TBC,Everton,Sunderland,49.8,25.3,24.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,12.8,2 - 0,9.6
-17,2026-12-26,TBC,Coventry,Chelsea,26.4,25.2,48.4,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.9,1 - 1,10.4,0 - 2,8.7
-17,2026-12-26,TBC,Newcastle,Manchester City,33.3,25.1,41.6,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.1,1 - 1,12.8,1 - 2,9.0
-17,2026-12-26,TBC,Fulham,Brighton,36.7,27.8,35.5,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,1 - 0,9.4,0 - 1,9.2
-17,2026-12-26,TBC,Tottenham,Bournemouth,42.7,27.6,29.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.6,1 - 1,13.5,0 - 0,9.2
-17,2026-12-26,TBC,Hull,Liverpool,31.4,27.4,41.2,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.8,1 - 1,13.5,0 - 0,9.8
-17,2026-12-26,TBC,Ipswich,Brentford,38.4,24.4,37.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.4,2 - 1,8.6,1 - 2,8.1
-18,2026-12-30,20:00,Fulham,Arsenal,32.1,27.4,40.5,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.2,1 - 1,12.4,0 - 1,8.6
-18,2026-12-30,TBC,Coventry,Brentford,24.7,23.9,51.4,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.9,1 - 1,10.3,0 - 2,8.7
-18,2026-12-30,TBC,Aston Villa,Liverpool,42.7,26.1,31.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.8,1 - 1,12.5,1 - 0,8.2
-18,2026-12-30,TBC,Newcastle,Nottingham Forest,41.3,28.3,30.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.2,1 - 1,12.8,1 - 2,8.4
-18,2026-12-30,TBC,Hull,Leeds,35.0,27.3,37.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.1,0 - 1,11.4,0 - 0,11.2
-18,2026-12-30,TBC,Manchester United,Sunderland,51.6,22.9,25.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.7,1 - 0,8.9
-18,2026-12-30,TBC,Ipswich,Chelsea,36.9,25.8,37.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.4,2 - 1,8.4,1 - 2,8.3
-18,2026-12-30,TBC,Tottenham,Brighton,38.5,25.4,36.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,1 - 0,9.8,0 - 1,8.9
-18,2026-12-30,TBC,Everton,Manchester City,28.1,26.5,45.4,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.7,1 - 1,12.6,1 - 2,9.5
-18,2026-12-30,TBC,Crystal Palace,Bournemouth,30.3,24.0,45.7,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.4,1 - 1,13.7,0 - 0,9.9
-19,2027-01-02,15:00,Bournemouth,Aston Villa,43.2,25.0,31.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.9,1 - 1,13.6,0 - 0,9.4
-19,2027-01-02,TBC,Brentford,Crystal Palace,44.4,30.6,25.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.7,1 - 1,13.2,2 - 1,9.0
-19,2027-01-02,TBC,Leeds,Everton,42.1,30.6,27.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,13.9,0 - 0,10.6
-19,2027-01-02,TBC,Arsenal,Ipswich,62.1,21.6,16.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,9.7,2 - 0,9.4
-19,2027-01-02,TBC,Sunderland,Hull,52.5,21.9,25.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.4,1 - 1,12.3,2 - 0,10.7
-19,2027-01-02,TBC,Liverpool,Coventry,60.3,23.2,16.5,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.2,1 - 1,10.0,2 - 1,9.9
-19,2027-01-02,TBC,Chelsea,Newcastle,50.0,25.1,24.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.1,2 - 0,9.9
-19,2027-01-02,TBC,Nottingham Forest,Fulham,39.2,26.4,34.4,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,12.3,1 - 0,12.3
-19,2027-01-02,TBC,Brighton,Manchester United,45.6,31.5,22.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.1,1 - 1,12.2,2 - 1,9.7
-19,2027-01-02,TBC,Manchester City,Tottenham,57.9,23.3,18.8,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.0,1 - 1,10.1,2 - 1,9.9
-20,2027-01-06,20:00,Arsenal,Brentford,54.9,23.6,21.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.7,1 - 0,9.6
-20,2027-01-06,TBC,Leeds,Manchester City,29.9,28.4,41.7,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.8,1 - 1,13.2,0 - 2,9.3
-20,2027-01-06,TBC,Manchester United,Newcastle,42.8,24.0,33.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.0,1 - 1,11.7,1 - 2,7.7
-20,2027-01-06,TBC,Brighton,Bournemouth,43.4,28.8,27.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,13.1,2 - 1,9.2
-20,2027-01-06,TBC,Nottingham Forest,Hull,52.3,24.2,23.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.0,1 - 1,11.9,2 - 0,11.6
-20,2027-01-06,TBC,Fulham,Tottenham,46.8,28.5,24.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.9,1 - 1,13.0,2 - 1,9.0
-20,2027-01-06,TBC,Everton,Aston Villa,37.2,27.7,35.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.1,1 - 0,12.5,0 - 0,12.1
-20,2027-01-06,TBC,Sunderland,Liverpool,30.1,26.1,43.8,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.8,1 - 1,13.7,0 - 0,10.2
-20,2027-01-06,TBC,Crystal Palace,Chelsea,30.1,24.7,45.2,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.6,1 - 1,13.9,0 - 0,10.5
-20,2027-01-06,TBC,Ipswich,Coventry,50.9,25.7,23.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,12.2,2 - 1,9.7
-21,2027-01-16,15:00,Bournemouth,Ipswich,52.8,25.5,21.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,12.0,2 - 0,10.1
-21,2027-01-16,TBC,Manchester City,Nottingham Forest,54.9,25.8,19.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,11.5,2 - 0,10.1
-21,2027-01-16,TBC,Chelsea,Sunderland,49.5,28.5,22.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.6,1 - 0,9.7
-21,2027-01-16,TBC,Brentford,Brighton,41.5,23.9,34.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.3,1 - 0,10.3,2 - 1,8.9
-21,2027-01-16,TBC,Aston Villa,Manchester United,45.0,29.9,25.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.1,1 - 1,12.5,2 - 1,9.5
-21,2027-01-16,TBC,Tottenham,Leeds,40.5,28.1,31.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.2,1 - 1,13.4,2 - 1,8.7
-21,2027-01-16,TBC,Coventry,Everton,29.3,28.2,42.5,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.7,1 - 1,11.2,0 - 1,8.3
-21,2027-01-16,TBC,Liverpool,Crystal Palace,55.2,26.1,18.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.0,1 - 1,12.0,2 - 0,10.0
-21,2027-01-16,TBC,Hull,Arsenal,29.7,27.0,43.3,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.2,1 - 1,12.6,1 - 2,9.4
-21,2027-01-16,TBC,Newcastle,Fulham,44.7,22.8,32.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.8,1 - 1,10.7,1 - 2,7.7
-22,2027-01-23,15:00,Ipswich,Hull,45.2,24.3,30.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.3,1 - 1,12.6,2 - 1,9.3
-22,2027-01-23,TBC,Everton,Brentford,38.4,25.1,36.5,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,12.2,1 - 0,11.9
-22,2027-01-23,TBC,Sunderland,Coventry,56.3,22.5,21.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.0,1 - 1,12.3,2 - 0,10.6
-22,2027-01-23,TBC,Nottingham Forest,Bournemouth,37.3,28.9,33.8,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.3,0 - 0,14.2,1 - 0,13.4
-22,2027-01-23,TBC,Arsenal,Newcastle,57.9,23.5,18.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.7,1 - 0,9.7
-22,2027-01-23,TBC,Leeds,Chelsea,41.7,29.1,29.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.1,1 - 1,14.1,0 - 0,11.7
-22,2027-01-23,TBC,Fulham,Aston Villa,40.0,29.3,30.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.3,1 - 1,13.3,2 - 1,8.9
-22,2027-01-23,TBC,Manchester United,Liverpool,42.0,23.3,34.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.7,1 - 1,12.4,1 - 2,8.0
-22,2027-01-23,TBC,Brighton,Manchester City,42.5,26.2,31.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.0,1 - 1,11.8,1 - 2,7.7
-22,2027-01-23,TBC,Crystal Palace,Tottenham,35.5,23.1,41.4,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.1,0 - 1,9.2,1 - 2,8.7
-23,2027-01-30,15:00,Tottenham,Sunderland,49.2,29.5,21.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,12.5,2 - 0,9.9
-23,2027-01-30,TBC,Brentford,Manchester United,40.3,30.5,29.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,13.7,0 - 0,10.1
-23,2027-01-30,TBC,Newcastle,Brighton,43.1,24.1,32.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.7,1 - 1,10.7,1 - 2,7.9
-23,2027-01-30,TBC,Hull,Crystal Palace,40.6,29.1,30.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.4,1 - 1,13.5,0 - 1,9.3
-23,2027-01-30,TBC,Coventry,Leeds,28.3,27.8,43.9,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.5,1 - 1,12.0,0 - 1,9.0
-23,2027-01-30,TBC,Bournemouth,Fulham,48.2,23.7,28.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.3,1 - 1,12.7,2 - 1,9.4
-23,2027-01-30,TBC,Chelsea,Nottingham Forest,47.3,29.0,23.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.4,1 - 1,12.9,2 - 1,9.3
-23,2027-01-30,TBC,Liverpool,Everton,51.4,25.7,22.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.7,1 - 1,12.3,2 - 1,9.7
-23,2027-01-30,TBC,Manchester City,Arsenal,43.4,27.6,29.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.4,1 - 1,11.8,1 - 0,8.2
-23,2027-01-30,TBC,Aston Villa,Ipswich,53.4,25.7,20.9,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.2,1 - 1,11.1,1 - 0,10.1
-24,2027-02-06,15:00,Arsenal,Liverpool,56.2,23.4,20.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.2,1 - 0,8.6
-24,2027-02-06,TBC,Brighton,Hull,53.1,26.1,20.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,11.3,2 - 0,10.9
-24,2027-02-06,TBC,Sunderland,Aston Villa,35.9,27.8,36.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.1,0 - 1,11.1,0 - 0,10.9
-24,2027-02-06,TBC,Crystal Palace,Coventry,56.0,21.1,22.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.7,1 - 1,11.2,2 - 0,10.7
-24,2027-02-06,TBC,Ipswich,Tottenham,39.4,23.7,36.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.9,2 - 1,9.0,1 - 2,7.8
-24,2027-02-06,TBC,Everton,Newcastle,39.1,26.1,34.8,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,1 - 0,12.1,0 - 0,12.0
-24,2027-02-06,TBC,Fulham,Manchester City,33.8,27.1,39.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,1 - 2,9.2,0 - 1,8.9
-24,2027-02-06,TBC,Leeds,Bournemouth,45.9,28.7,25.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.3,1 - 1,14.1,0 - 0,11.6
-24,2027-02-06,TBC,Manchester United,Chelsea,41.6,24.8,33.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.9,1 - 1,12.7,1 - 0,8.8
-24,2027-02-06,TBC,Nottingham Forest,Brentford,35.0,28.3,36.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.3,0 - 0,13.1,0 - 1,12.3
-25,2027-02-10,20:00,Everton,Leeds,39.7,24.3,36.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.9,1 - 0,10.6,0 - 0,10.1
-25,2027-02-10,TBC,Coventry,Liverpool,23.0,25.8,51.2,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.8,1 - 1,11.4,0 - 1,9.1
-25,2027-02-10,TBC,Hull,Sunderland,40.0,28.6,31.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.7,1 - 1,14.1,0 - 0,11.3
-25,2027-02-10,TBC,Aston Villa,Bournemouth,49.5,25.1,25.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.3,1 - 1,11.9,2 - 1,9.8
-25,2027-02-10,TBC,Crystal Palace,Brentford,28.4,22.3,49.3,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.5,1 - 1,13.6,0 - 0,9.7
-25,2027-02-10,TBC,Newcastle,Chelsea,43.7,25.4,30.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.2,1 - 1,11.6,1 - 2,7.4
-25,2027-02-10,TBC,Fulham,Nottingham Forest,43.6,31.2,25.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.7,1 - 1,13.8,0 - 0,10.4
-25,2027-02-10,TBC,Tottenham,Manchester City,35.1,27.0,37.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.8,1 - 2,8.6,0 - 1,8.5
-25,2027-02-10,TBC,Manchester United,Brighton,46.3,22.9,30.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.1,1 - 1,11.4,1 - 2,7.5
-25,2027-02-10,TBC,Ipswich,Arsenal,32.7,23.1,44.2,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,8.9,1 - 1,11.8,2 - 1,7.9
-26,2027-02-20,15:00,Manchester City,Newcastle,54.0,24.9,21.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.2,1 - 1,11.6,2 - 0,10.6
-26,2027-02-20,TBC,Bournemouth,Crystal Palace,49.1,28.4,22.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.7,1 - 1,13.1,2 - 0,9.9
-26,2027-02-20,TBC,Brentford,Coventry,51.0,27.5,21.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.1,1 - 1,11.4,2 - 0,9.9
-26,2027-02-20,TBC,Chelsea,Ipswich,50.6,26.5,22.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.5,1 - 0,9.7
-26,2027-02-20,TBC,Liverpool,Hull,58.0,23.8,18.2,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.2,1 - 1,10.2,2 - 1,9.9
-26,2027-02-20,TBC,Arsenal,Fulham,54.4,23.4,22.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.1,2 - 0,8.5
-26,2027-02-20,TBC,Nottingham Forest,Manchester United,37.1,30.6,32.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,12.0,1 - 0,11.8
-26,2027-02-20,TBC,Brighton,Tottenham,50.2,27.0,22.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,11.4,2 - 0,10.2
-26,2027-02-20,TBC,Sunderland,Everton,36.0,27.8,36.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,11.9,0 - 1,11.7
-26,2027-02-20,TBC,Leeds,Aston Villa,40.8,30.1,29.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.1,1 - 1,14.1,0 - 0,11.7
-27,2027-02-27,15:00,Crystal Palace,Sunderland,44.6,26.8,28.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.8,1 - 0,9.1
-27,2027-02-27,TBC,Manchester United,Arsenal,41.2,23.5,35.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,2 - 1,8.9,1 - 0,8.4
-27,2027-02-27,TBC,Ipswich,Brighton,34.5,22.6,42.9,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.0,1 - 1,11.8,2 - 1,7.7
-27,2027-02-27,TBC,Coventry,Bournemouth,26.7,24.4,48.9,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.9,1 - 1,10.3,0 - 2,9.3
-27,2027-02-27,TBC,Everton,Nottingham Forest,42.1,26.9,31.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.3,1 - 1,14.1,0 - 0,11.7
-27,2027-02-27,TBC,Fulham,Leeds,40.4,29.3,30.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,13.7,0 - 0,9.6
-27,2027-02-27,TBC,Aston Villa,Chelsea,46.2,24.7,29.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.2,1 - 1,12.6,2 - 1,9.5
-27,2027-02-27,TBC,Tottenham,Liverpool,38.6,27.8,33.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.9,1 - 0,9.3,2 - 1,9.0
-27,2027-02-27,TBC,Newcastle,Brentford,43.8,24.0,32.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.0,1 - 1,11.0,1 - 2,7.6
-27,2027-02-27,TBC,Hull,Manchester City,30.4,27.2,42.4,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.1,1 - 1,13.0,1 - 2,9.3
-28,2027-03-03,20:00,Nottingham Forest,Newcastle,37.3,29.3,33.4,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.3,0 - 0,13.2,1 - 0,12.5
-28,2027-03-03,TBC,Bournemouth,Tottenham,51.0,23.7,25.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.0,1 - 1,12.1,2 - 1,9.7
-28,2027-03-03,TBC,Manchester City,Everton,52.9,26.8,20.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.0,1 - 1,11.5,2 - 0,10.5
-28,2027-03-03,TBC,Arsenal,Crystal Palace,61.3,21.7,17.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.3,1 - 0,9.3
-28,2027-03-03,TBC,Leeds,Hull,51.6,26.6,21.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.8,1 - 1,12.6,2 - 0,10.0
-28,2027-03-03,TBC,Sunderland,Manchester United,33.1,28.8,38.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.8,0 - 1,11.2,0 - 0,10.0
-28,2027-03-03,TBC,Liverpool,Aston Villa,54.6,25.3,20.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.3,1 - 0,9.3
-28,2027-03-03,TBC,Brighton,Fulham,48.0,26.2,25.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,12.1,1 - 0,9.6
-28,2027-03-03,TBC,Brentford,Ipswich,51.2,27.2,21.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.0,1 - 1,11.8,2 - 0,10.3
-28,2027-03-03,TBC,Chelsea,Coventry,54.0,25.6,20.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.6,1 - 1,11.3,2 - 0,10.4
-29,2027-03-13,15:00,Leeds,Brighton,43.9,25.7,30.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,13.7,0 - 0,9.6
-29,2027-03-13,TBC,Tottenham,Nottingham Forest,41.7,32.3,26.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,13.4,2 - 1,8.8
-29,2027-03-13,TBC,Crystal Palace,Fulham,32.5,22.8,44.7,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.3,1 - 1,13.4,0 - 0,8.8
-29,2027-03-13,TBC,Liverpool,Ipswich,61.3,23.6,15.1,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.5,2 - 1,9.9,1 - 1,9.5
-29,2027-03-13,TBC,Coventry,Manchester City,24.0,24.4,51.6,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.9,1 - 1,9.9,0 - 2,9.3
-29,2027-03-13,TBC,Bournemouth,Newcastle,49.1,24.7,26.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.7,1 - 1,12.0,2 - 0,9.8
-29,2027-03-13,TBC,Chelsea,Arsenal,31.3,24.1,44.6,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.9,1 - 1,13.2,1 - 2,8.9
-29,2027-03-13,TBC,Aston Villa,Hull,55.2,24.0,20.8,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.6,1 - 1,11.0,1 - 0,10.4
-29,2027-03-13,TBC,Manchester United,Everton,49.9,23.3,26.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.2,1 - 1,12.3,2 - 1,9.6
-29,2027-03-13,TBC,Sunderland,Brentford,37.9,25.8,36.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.4,1 - 0,9.5,0 - 1,8.6
-30,2027-03-20,15:00,Brentford,Bournemouth,42.7,27.8,29.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.2,1 - 1,13.7,0 - 0,10.5
-30,2027-03-20,TBC,Brighton,Coventry,58.9,22.4,18.7,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.6,1 - 1,10.3,2 - 1,9.9
-30,2027-03-20,TBC,Manchester City,Manchester United,52.5,26.4,21.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.7,1 - 1,11.7,2 - 0,10.2
-30,2027-03-20,TBC,Ipswich,Crystal Palace,42.4,27.9,29.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.9,1 - 1,12.6,1 - 0,8.4
-30,2027-03-20,TBC,Arsenal,Sunderland,60.9,22.9,16.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.5,2 - 0,9.2
-30,2027-03-20,TBC,Fulham,Liverpool,38.4,29.0,32.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.6,1 - 0,10.0,0 - 1,9.1
-30,2027-03-20,TBC,Hull,Chelsea,33.6,28.6,37.8,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,0 - 1,10.7,0 - 0,9.2
-30,2027-03-20,TBC,Nottingham Forest,Aston Villa,37.1,28.9,34.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,1 - 0,12.6,0 - 0,12.3
-30,2027-03-20,TBC,Everton,Tottenham,44.5,25.2,30.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.1,1 - 1,13.2,2 - 1,8.9
-30,2027-03-20,TBC,Newcastle,Leeds,39.0,25.8,35.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.3,1 - 2,8.9,0 - 1,8.0
-31,2027-04-10,15:00,Sunderland,Ipswich,54.6,23.1,22.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.9,1 - 1,11.9,2 - 0,10.1
-31,2027-04-10,TBC,Leeds,Nottingham Forest,43.9,29.5,26.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,14.0,0 - 0,10.7
-31,2027-04-10,TBC,Manchester United,Hull,53.8,22.5,23.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.3,2 - 0,9.3
-31,2027-04-10,TBC,Chelsea,Fulham,46.9,23.6,29.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.1,1 - 1,12.6,2 - 1,9.4
-31,2027-04-10,TBC,Liverpool,Newcastle,52.4,24.7,22.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.3,1 - 1,12.7,2 - 1,9.4
-31,2027-04-10,TBC,Coventry,Arsenal,23.4,24.9,51.7,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.8,1 - 1,10.9,0 - 2,8.3
-31,2027-04-10,TBC,Bournemouth,Manchester City,39.5,23.0,37.5,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,2 - 1,8.8,1 - 0,8.1
-31,2027-04-10,TBC,Crystal Palace,Everton,29.9,26.1,44.0,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.0,1 - 1,13.6,0 - 0,9.6
-31,2027-04-10,TBC,Tottenham,Brentford,42.0,27.1,30.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.6,1 - 1,13.2,2 - 1,8.8
-31,2027-04-10,TBC,Aston Villa,Brighton,49.9,23.9,26.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,11.6,1 - 0,8.0
-32,2027-04-17,15:00,Brighton,Chelsea,42.8,27.6,29.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,13.1,2 - 1,9.1
-32,2027-04-17,TBC,Fulham,Sunderland,52.3,28.9,18.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.7,1 - 1,12.3,2 - 0,10.3
-32,2027-04-17,TBC,Brentford,Leeds,45.2,25.0,29.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,12.7,2 - 1,9.4
-32,2027-04-17,TBC,Nottingham Forest,Liverpool,34.4,28.3,37.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,12.1,1 - 0,11.8
-32,2027-04-17,TBC,Hull,Coventry,48.5,26.8,24.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.8,1 - 1,13.8,0 - 0,11.2
-32,2027-04-17,TBC,Arsenal,Aston Villa,56.6,22.4,21.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.1,2 - 0,8.5
-32,2027-04-17,TBC,Ipswich,Manchester United,36.4,30.3,33.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.5,2 - 1,8.6,1 - 2,8.2
-32,2027-04-17,TBC,Manchester City,Crystal Palace,59.0,24.5,16.5,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,11.0,1 - 1,10.8,1 - 0,10.7
-32,2027-04-17,TBC,Newcastle,Tottenham,47.1,24.8,28.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,10.5,1 - 2,7.0
-32,2027-04-17,TBC,Everton,Bournemouth,41.0,27.1,31.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.5,1 - 1,14.0,0 - 0,12.4
-33,2027-04-24,15:00,Chelsea,Manchester City,37.2,23.9,38.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.2,0 - 1,9.3,1 - 2,8.6
-33,2027-04-24,TBC,Bournemouth,Arsenal,32.4,24.8,42.8,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.1,1 - 1,13.4,1 - 2,8.7
-33,2027-04-24,TBC,Tottenham,Hull,50.3,26.7,23.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.6,1 - 1,12.1,2 - 0,11.1
-33,2027-04-24,TBC,Manchester United,Crystal Palace,53.9,24.1,22.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,12.5,2 - 1,9.5
-33,2027-04-24,TBC,Everton,Brighton,41.0,25.6,33.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.8,1 - 1,13.7,0 - 0,9.6
-33,2027-04-24,TBC,Nottingham Forest,Sunderland,49.3,27.5,23.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.8,1 - 1,12.7,2 - 0,10.5
-33,2027-04-24,TBC,Newcastle,Ipswich,53.1,25.3,21.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.1,2 - 0,9.0
-33,2027-04-24,TBC,Aston Villa,Coventry,57.6,24.2,18.2,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.6,1 - 1,10.5,1 - 0,10.0
-33,2027-04-24,TBC,Brentford,Fulham,42.4,25.8,31.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.7,1 - 1,13.1,2 - 1,8.9
-33,2027-04-24,TBC,Leeds,Liverpool,34.4,29.8,35.8,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.3,0 - 0,12.5,0 - 1,12.2
-34,2027-05-01,15:00,Sunderland,Newcastle,32.7,28.0,39.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.1,0 - 0,11.4,0 - 1,11.3
-34,2027-05-01,TBC,Brighton,Nottingham Forest,48.4,28.7,22.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.7,1 - 1,12.9,2 - 0,9.6
-34,2027-05-01,TBC,Coventry,Manchester United,24.5,28.5,47.0,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.7,1 - 1,9.5,0 - 2,7.9
-34,2027-05-01,TBC,Hull,Bournemouth,40.0,26.7,33.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.0,0 - 1,9.0,1 - 2,8.8
-34,2027-05-01,TBC,Manchester City,Brentford,55.7,24.2,20.1,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.5,1 - 1,10.9,1 - 0,10.3
-34,2027-05-01,TBC,Fulham,Everton,43.5,31.9,24.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.8,1 - 1,13.7,0 - 0,10.3
-34,2027-05-01,TBC,Liverpool,Chelsea,49.4,25.7,24.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,12.0,1 - 0,9.2
-34,2027-05-01,TBC,Arsenal,Tottenham,57.9,22.5,19.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.6,2 - 0,8.8
-34,2027-05-01,TBC,Crystal Palace,Aston Villa,30.9,23.9,45.2,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.5,1 - 1,13.4,0 - 0,8.9
-34,2027-05-01,TBC,Ipswich,Leeds,39.9,25.3,34.8,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.7,2 - 1,8.9,1 - 0,8.6
-35,2027-05-08,15:00,Manchester City,Liverpool,56.0,23.5,20.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.0,1 - 1,11.4,2 - 0,10.7
-35,2027-05-08,TBC,Leeds,Arsenal,31.7,26.8,41.5,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.2,1 - 1,12.8,1 - 2,9.3
-35,2027-05-08,TBC,Fulham,Ipswich,54.1,27.9,18.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.6,1 - 1,11.5,2 - 0,10.2
-35,2027-05-08,TBC,Nottingham Forest,Crystal Palace,45.6,29.7,24.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.4,1 - 1,13.8,0 - 0,11.6
-35,2027-05-08,TBC,Brentford,Aston Villa,41.7,27.3,31.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,13.4,0 - 0,9.4
-35,2027-05-08,TBC,Newcastle,Coventry,50.7,25.9,23.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,10.6,2 - 0,7.8
-35,2027-05-08,TBC,Brighton,Sunderland,53.3,27.9,18.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.3,1 - 0,9.8
-35,2027-05-08,TBC,Tottenham,Chelsea,41.2,26.6,32.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.1,1 - 1,13.1,2 - 1,9.0
-35,2027-05-08,TBC,Everton,Hull,52.5,23.5,24.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.5,1 - 1,11.8,2 - 0,11.4
-35,2027-05-08,TBC,Bournemouth,Manchester United,45.0,29.4,25.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.8,1 - 1,12.9,2 - 0,9.6
-36,2027-05-15,15:00,Hull,Fulham,36.0,26.9,37.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.0,0 - 1,11.3,0 - 0,10.9
-36,2027-05-15,TBC,Manchester United,Leeds,51.4,20.4,28.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.0,2 - 0,8.3
-36,2027-05-15,TBC,Crystal Palace,Brighton,29.4,21.7,48.9,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.8,1 - 1,12.6,1 - 2,9.4
-36,2027-05-15,TBC,Aston Villa,Newcastle,50.5,24.9,24.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,12.5,2 - 0,9.9
-36,2027-05-15,TBC,Chelsea,Everton,46.6,29.9,23.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.0,1 - 1,12.7,2 - 0,10.0
-36,2027-05-15,TBC,Coventry,Tottenham,29.1,24.5,46.4,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.5,1 - 1,12.0,0 - 1,8.8
-36,2027-05-15,TBC,Sunderland,Bournemouth,41.5,25.6,32.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,13.4,2 - 1,8.8
-36,2027-05-15,TBC,Liverpool,Brentford,51.4,25.7,22.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.6,1 - 1,12.2,2 - 1,9.7
-36,2027-05-15,TBC,Ipswich,Manchester City,35.9,23.2,40.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.1,1 - 2,8.6,2 - 1,8.1
-36,2027-05-15,TBC,Arsenal,Nottingham Forest,56.7,23.9,19.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.4,1 - 0,9.2
-37,2027-05-23,15:00,Brentford,Hull,48.1,26.0,25.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,11.9,2 - 0,10.3
-37,2027-05-23,TBC,Newcastle,Crystal Palace,46.6,29.3,24.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.4,1 - 1,12.3,1 - 0,9.1
-37,2027-05-23,TBC,Tottenham,Manchester United,42.2,31.0,26.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.8,1 - 1,13.3,2 - 1,9.0
-37,2027-05-23,TBC,Leeds,Sunderland,49.6,27.8,22.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,13.3,0 - 0,9.3
-37,2027-05-23,TBC,Brighton,Liverpool,44.0,29.3,26.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,12.1,1 - 0,9.6
-37,2027-05-23,TBC,Nottingham Forest,Ipswich,53.8,25.2,21.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.7,2 - 0,11.7,1 - 1,11.6
-37,2027-05-23,TBC,Bournemouth,Chelsea,41.7,25.5,32.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,13.7,0 - 0,10.0
-37,2027-05-23,TBC,Fulham,Coventry,57.5,25.6,16.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,11.5,2 - 0,11.1
-37,2027-05-23,TBC,Everton,Arsenal,32.2,26.5,41.3,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.7,1 - 1,13.3,1 - 2,8.7
-37,2027-05-23,TBC,Manchester City,Aston Villa,56.7,23.2,20.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.6,2 - 0,9.4
-38,2027-05-30,16:00,Ipswich,Everton,41.9,28.4,29.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.1,1 - 1,11.3,1 - 2,7.5
-38,2027-05-30,TBC,Arsenal,Brighton,59.0,21.9,19.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,9.2,2 - 0,7.2
-38,2027-05-30,TBC,Liverpool,Bournemouth,53.4,26.5,20.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.7,1 - 1,12.0,2 - 0,9.8
-38,2027-05-30,TBC,Coventry,Nottingham Forest,29.0,27.6,43.4,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.8,1 - 1,11.2,0 - 1,8.3
-38,2027-05-30,TBC,Aston Villa,Tottenham,52.5,24.2,23.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.1,2 - 0,9.2
-38,2027-05-30,TBC,Hull,Newcastle,35.2,27.2,37.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.4,0 - 1,10.3,0 - 0,8.8
-38,2027-05-30,TBC,Manchester United,Fulham,52.9,21.4,25.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.4,1 - 0,8.4
-38,2027-05-30,TBC,Sunderland,Manchester City,27.1,26.1,46.8,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.9,1 - 1,12.0,0 - 2,10.0
-38,2027-05-30,TBC,Chelsea,Brentford,43.1,25.5,31.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.9,1 - 1,13.6,0 - 0,9.4
-38,2027-05-30,TBC,Crystal Palace,Leeds,32.0,25.6,42.4,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.4,1 - 1,13.6,0 - 0,9.2
+9,2026-10-31,12:30,Chelsea,Manchester United,45.4,30.3,24.3,Home Win,1 - 0,1,0,2 - 0,Played,1 - 0,11.0,1 - 1,13.1,2 - 1,9.2
+9,2026-10-31,15:00,Manchester City,Brighton,60.4,21.5,18.1,Home Win,2 - 1,2,1,0 - 1,Played,2 - 1,9.7,1 - 1,9.0,2 - 0,8.6
+9,2026-10-31,15:00,Bournemouth,Leeds,50.7,23.7,25.6,Home Win,1 - 0,1,0,2 - 0,Played,1 - 0,10.5,1 - 1,11.7,2 - 0,9.9
+9,2026-10-31,15:00,Coventry,Sunderland,33.6,29.4,37.0,Draw,1 - 1,1,1,3 - 1,Played,1 - 1,12.0,1 - 2,9.4,0 - 1,8.3
+9,2026-10-31,15:00,Hull,Ipswich,45.2,27.2,27.6,Home Win,1 - 0,1,0,2 - 2,Played,1 - 0,12.9,1 - 1,13.7,0 - 0,11.0
+9,2026-10-31,15:00,Brentford,Nottingham Forest,41.8,28.7,29.5,Home Win,1 - 0,1,0,2 - 0,Played,1 - 0,10.3,1 - 1,13.1,2 - 1,9.0
+9,2026-10-31,17:30,Tottenham,Crystal Palace,48.4,27.8,23.8,Home Win,1 - 0,1,0,2 - 0,Played,1 - 0,12.3,1 - 1,13.1,2 - 0,9.6
+9,2026-11-01,14:00,Aston Villa,Fulham,52.7,23.2,24.1,Home Win,2 - 1,2,1,1 - 1,Played,2 - 1,9.9,1 - 1,11.3,1 - 0,9.4
+9,2026-11-01,16:30,Liverpool,Arsenal,43.3,24.1,32.6,Home Win,2 - 1,2,1,0 - 1,Played,2 - 1,9.0,1 - 1,10.9,1 - 2,7.6
+9,2026-11-02,20:00,Newcastle,Everton,37.8,28.1,34.1,Draw,1 - 1,1,1,0 - 1,Played,1 - 1,12.8,2 - 1,8.3,1 - 2,8.3
+10,2026-11-07,15:00,Arsenal,Hull,61.0,21.1,17.9,Home Win,2 - 1,2,1,1 - 0,Played,2 - 1,9.9,1 - 1,9.7,2 - 0,9.3
+10,2026-11-07,17:30,Nottingham Forest,Manchester City,26.2,26.0,47.8,Away Win,1 - 2,1,2,3 - 1,Played,1 - 2,9.8,1 - 1,11.6,0 - 1,9.4
+10,2026-11-07,12:30,Leeds,Tottenham,42.1,25.6,32.3,Home Win,1 - 0,1,0,1 - 0,Played,1 - 0,9.4,1 - 1,13.3,2 - 1,8.5
+10,2026-11-07,15:00,Fulham,Newcastle,47.8,27.1,25.1,Home Win,1 - 0,1,0,1 - 1,Played,1 - 0,11.4,1 - 1,13.0,2 - 1,9.3
+10,2026-11-07,20:00,Everton,Coventry,54.9,23.8,21.3,Home Win,2 - 1,2,1,3 - 1,Played,2 - 1,10.0,1 - 1,10.7,2 - 0,9.8
+10,2026-11-07,14:00,Crystal Palace,Liverpool,30.3,23.9,45.8,Away Win,0 - 1,0,1,1 - 3,Played,0 - 1,9.1,1 - 1,13.5,1 - 0,9.2
+10,2026-11-07,14:00,Sunderland,Chelsea,37.3,22.4,40.3,Draw,1 - 1,1,1,1 - 0,Played,1 - 1,12.0,2 - 1,8.8,1 - 2,7.9
+10,2026-11-07,14:00,Ipswich,Bournemouth,34.6,25.5,39.9,Draw,1 - 1,1,1,1 - 2,Played,1 - 1,12.1,1 - 2,8.8,2 - 1,8.0
+10,2026-11-07,14:00,Brighton,Brentford,49.4,24.9,25.7,Home Win,2 - 1,2,1,2 - 0,Played,2 - 1,9.3,1 - 1,12.1,1 - 0,8.4
+10,2026-11-07,16:30,Manchester United,Aston Villa,43.7,24.0,32.3,Home Win,2 - 1,2,1,4 - 4,Played,2 - 1,9.1,1 - 1,12.5,1 - 0,8.6
+11,2026-11-21,15:00,Chelsea,Leeds,40.7,28.2,31.1,Home Win,1 - 0,1,0,1 - 4,Played,1 - 0,9.6,1 - 1,12.7,2 - 1,9.2
+11,2026-11-21,12:30,Manchester City,Fulham,54.8,22.5,22.7,Home Win,2 - 1,2,1,1 - 1,Played,2 - 1,9.8,1 - 1,9.8,2 - 0,8.7
+11,2026-11-21,15:00,Aston Villa,Sunderland,48.3,27.3,24.4,Home Win,1 - 0,1,0,0 - 0,Played,1 - 0,11.0,1 - 1,12.2,2 - 0,9.8
+11,2026-11-21,16:30,Liverpool,Manchester United,55.0,23.3,21.7,Home Win,1 - 0,1,0,4 - 0,Played,1 - 0,10.6,1 - 1,12.2,2 - 1,9.7
+11,2026-11-21,14:00,Hull,Brighton,36.9,25.8,37.3,Draw,1 - 1,1,1,2 - 0,Played,1 - 1,13.2,0 - 1,9.8,1 - 2,8.9
+11,2026-11-21,15:00,Bournemouth,Nottingham Forest,45.5,27.8,26.7,Home Win,1 - 0,1,0,2 - 0,Played,1 - 0,11.4,1 - 1,12.4,2 - 0,9.9
+11,2026-11-21,15:00,Tottenham,Ipswich,51.4,27.1,21.5,Home Win,1 - 0,1,0,2 - 0,Played,1 - 0,13.0,1 - 1,12.8,2 - 0,10.5
+11,2026-11-21,20:00,Brentford,Everton,40.9,26.9,32.2,Home Win,1 - 0,1,0,4 - 0,Played,1 - 0,9.9,1 - 1,13.6,0 - 1,9.0
+11,2026-11-21,15:00,Coventry,Crystal Palace,37.8,28.1,34.1,Draw,1 - 1,1,1,3 - 2,Played,1 - 1,11.6,1 - 2,9.1,2 - 1,7.5
+11,2026-11-21,17:30,Newcastle,Arsenal,35.7,25.1,39.2,Draw,1 - 1,1,1,2 - 2,Played,1 - 1,11.5,1 - 2,8.9,2 - 1,7.8
+12,2026-11-28,15:00,Leeds,Coventry,48.5,27.4,24.1,Home Win,1 - 0,1,0,3 - 0,Played,1 - 0,11.1,1 - 1,12.5,2 - 0,9.6
+12,2026-11-28,17:30,Ipswich,Aston Villa,27.4,23.4,49.2,Away Win,0 - 1,0,1,2 - 2,Played,0 - 1,10.6,1 - 1,12.9,1 - 2,9.3
+12,2026-11-28,16:30,Arsenal,Manchester City,50.9,26.0,23.1,Home Win,2 - 1,2,1,2 - 2,Played,2 - 1,9.8,1 - 1,11.4,1 - 0,9.2
+12,2026-11-28,15:00,Manchester United,Brentford,34.7,22.1,43.2,Away Win,1 - 2,1,2,0 - 4,Played,1 - 2,8.5,1 - 1,12.0,2 - 1,8.3
+12,2026-11-28,12:00,Everton,Liverpool,32.1,26.0,41.9,Away Win,0 - 1,0,1,1 - 1,Played,0 - 1,11.5,1 - 1,14.2,0 - 0,11.8
+12,2026-11-28,14:05,Fulham,Bournemouth,34.7,26.6,38.7,Draw,1 - 1,1,1,1 - 2,Played,1 - 1,14.2,0 - 1,11.9,0 - 0,11.7
+12,2026-11-28,20:00,Nottingham Forest,Chelsea,38.5,27.7,33.8,Draw,1 - 1,1,1,3 - 2,Played,1 - 1,14.1,1 - 0,12.3,0 - 0,11.8
+12,2026-11-28,14:05,Brighton,Newcastle,48.3,25.2,26.5,Home Win,2 - 1,2,1,0 - 1,Played,2 - 1,9.7,1 - 1,11.9,1 - 0,9.5
+12,2026-11-28,14:05,Sunderland,Tottenham,38.7,26.3,35.0,Draw,1 - 1,1,1,0 - 2,Played,1 - 1,13.4,1 - 0,9.5,0 - 1,8.6
+12,2026-11-28,14:05,Crystal Palace,Hull,48.2,21.7,30.1,Home Win,2 - 1,2,1,2 - 3,Played,2 - 1,9.7,1 - 1,11.2,1 - 0,8.3
+13,2026-12-02,20:00,Tottenham,Fulham,39.0,30.2,30.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,8.9,1 - 1,13.1,2 - 1,8.5
+13,2026-12-02,TBC,Liverpool,Sunderland,53.9,25.6,20.5,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.3,1 - 1,10.9,1 - 0,10.1
+13,2026-12-02,TBC,Hull,Nottingham Forest,41.3,26.2,32.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,8.9,1 - 1,12.9,2 - 1,8.8
+13,2026-12-02,TBC,Chelsea,Crystal Palace,47.5,26.3,26.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.4,1 - 1,11.9,1 - 0,8.2
+13,2026-12-02,TBC,Aston Villa,Everton,46.4,25.6,28.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.3,1 - 1,12.7,2 - 1,9.4
+13,2026-12-02,TBC,Brentford,Arsenal,39.5,27.5,33.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.4,2 - 1,8.8,1 - 2,8.0
+13,2026-12-02,TBC,Coventry,Ipswich,41.7,26.8,31.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.8,1 - 1,13.6,0 - 0,9.4
+13,2026-12-02,TBC,Manchester City,Leeds,55.4,22.2,22.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,9.7,2 - 0,8.9
+13,2026-12-02,TBC,Newcastle,Manchester United,48.1,31.2,20.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.1,1 - 1,13.1,0 - 0,10.2
+13,2026-12-02,TBC,Bournemouth,Brighton,41.6,29.0,29.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.0,1 - 1,11.6,1 - 2,7.7
+14,2026-12-05,15:00,Tottenham,Arsenal,35.2,27.2,37.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.0,1 - 2,9.1,0 - 1,7.9
+14,2026-12-05,TBC,Manchester United,Coventry,53.8,20.1,26.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.8,2 - 0,8.8
+14,2026-12-05,TBC,Leeds,Ipswich,56.5,24.6,18.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.7,1 - 1,11.5,2 - 0,11.1
+14,2026-12-05,TBC,Newcastle,Sunderland,46.1,29.7,24.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.8,1 - 1,12.9,2 - 0,9.6
+14,2026-12-05,TBC,Chelsea,Liverpool,40.4,23.9,35.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.8,1 - 0,9.1,2 - 1,9.0
+14,2026-12-05,TBC,Brentford,Manchester City,41.9,29.8,28.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.1,1 - 1,11.9,1 - 0,7.8
+14,2026-12-05,TBC,Bournemouth,Hull,51.1,28.2,20.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.8,2 - 0,9.0
+14,2026-12-05,TBC,Aston Villa,Crystal Palace,52.2,26.7,21.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.2,1 - 1,11.5,2 - 1,9.9
+14,2026-12-05,TBC,Nottingham Forest,Brighton,34.9,28.1,37.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,1 - 0,9.3,0 - 1,9.3
+14,2026-12-05,TBC,Everton,Fulham,40.8,26.8,32.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,14.0,0 - 0,10.8
+15,2026-12-12,15:00,Sunderland,Nottingham Forest,37.0,26.1,36.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.1,1 - 0,11.8,0 - 0,11.5
+15,2026-12-12,TBC,Crystal Palace,Manchester United,34.4,25.4,40.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.1,1 - 2,9.1,0 - 1,7.9
+15,2026-12-12,TBC,Hull,Tottenham,34.3,25.0,40.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.4,0 - 1,10.1,0 - 0,8.7
+15,2026-12-12,TBC,Brighton,Everton,48.4,25.0,26.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.6,1 - 0,9.1
+15,2026-12-12,TBC,Ipswich,Newcastle,41.6,24.2,34.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.0,1 - 1,12.8,2 - 1,8.9
+15,2026-12-12,TBC,Coventry,Aston Villa,28.8,23.9,47.3,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.6,1 - 1,11.9,0 - 1,9.0
+15,2026-12-12,TBC,Arsenal,Bournemouth,58.6,20.9,20.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,10.0,2 - 0,8.0
+15,2026-12-12,TBC,Manchester City,Chelsea,49.6,24.9,25.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.4,1 - 1,11.4,1 - 0,7.4
+15,2026-12-12,TBC,Liverpool,Leeds,52.3,25.2,22.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.5,1 - 0,8.6
+15,2026-12-12,TBC,Fulham,Brentford,37.0,26.6,36.4,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.7,0 - 1,9.8,1 - 0,9.5
+16,2026-12-19,15:00,Leeds,Fulham,41.2,29.1,29.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,8.7,1 - 1,12.9,2 - 1,8.6
+16,2026-12-19,TBC,Brighton,Ipswich,54.3,22.8,22.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.2,1 - 0,9.1
+16,2026-12-19,TBC,Nottingham Forest,Everton,40.9,28.1,31.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.3,1 - 1,14.2,0 - 0,12.4
+16,2026-12-19,TBC,Brentford,Newcastle,51.4,26.5,22.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,10.3,2 - 0,8.0
+16,2026-12-19,TBC,Manchester City,Hull,57.0,22.3,20.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,9.0,2 - 0,7.8
+16,2026-12-19,TBC,Sunderland,Crystal Palace,45.0,26.8,28.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,13.1,2 - 1,9.2
+16,2026-12-19,TBC,Bournemouth,Coventry,55.9,25.8,18.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.3,1 - 1,12.0,2 - 0,10.3
+16,2026-12-19,TBC,Arsenal,Manchester United,55.5,25.7,18.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,12.3,2 - 0,10.1
+16,2026-12-19,TBC,Liverpool,Tottenham,53.6,24.1,22.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.1,1 - 0,8.0
+16,2026-12-19,TBC,Chelsea,Aston Villa,37.3,23.8,38.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.2,1 - 0,8.8,0 - 1,8.7
+17,2026-12-26,15:00,Aston Villa,Leeds,49.3,23.6,27.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.4,1 - 1,11.5,1 - 0,7.7
+17,2026-12-26,TBC,Manchester United,Nottingham Forest,37.5,22.8,39.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,1 - 2,8.7,2 - 1,8.1
+17,2026-12-26,TBC,Crystal Palace,Arsenal,27.9,25.0,47.1,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.4,1 - 1,12.2,0 - 1,8.9
+17,2026-12-26,TBC,Everton,Sunderland,47.2,29.3,23.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.2,1 - 1,13.1,2 - 0,10.3
+17,2026-12-26,TBC,Coventry,Chelsea,34.2,28.7,37.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.2,1 - 2,8.9,2 - 1,7.8
+17,2026-12-26,TBC,Newcastle,Manchester City,38.1,29.2,32.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,1 - 0,9.5,0 - 1,9.2
+17,2026-12-26,TBC,Fulham,Brighton,34.1,29.6,36.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.0,0 - 1,11.0,0 - 0,10.6
+17,2026-12-26,TBC,Tottenham,Bournemouth,36.9,28.5,34.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.3,1 - 2,8.8,2 - 1,8.0
+17,2026-12-26,TBC,Hull,Liverpool,32.0,24.3,43.7,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.7,1 - 1,12.8,1 - 2,9.2
+17,2026-12-26,TBC,Ipswich,Brentford,33.0,23.9,43.1,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.5,1 - 1,12.8,1 - 2,9.1
+18,2026-12-30,20:00,Fulham,Arsenal,29.5,26.7,43.8,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,12.4,1 - 1,13.5,0 - 0,10.2
+18,2026-12-30,TBC,Coventry,Brentford,31.0,22.2,46.8,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.5,1 - 1,12.2,0 - 1,9.0
+18,2026-12-30,TBC,Aston Villa,Liverpool,42.7,22.3,35.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.7,1 - 1,12.6,1 - 0,8.3
+18,2026-12-30,TBC,Newcastle,Nottingham Forest,47.1,27.6,25.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.5,1 - 1,13.2,0 - 0,9.9
+18,2026-12-30,TBC,Hull,Leeds,34.7,24.4,40.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.8,0 - 1,9.0,1 - 2,9.0
+18,2026-12-30,TBC,Manchester United,Sunderland,46.1,24.4,29.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,12.0,1 - 0,8.6
+18,2026-12-30,TBC,Ipswich,Chelsea,36.6,28.9,34.5,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.2,0 - 1,9.2,1 - 2,8.5
+18,2026-12-30,TBC,Tottenham,Brighton,35.4,30.5,34.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.3,0 - 1,9.3,1 - 0,8.6
+18,2026-12-30,TBC,Everton,Manchester City,33.2,27.8,39.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.2,0 - 1,10.6,1 - 2,9.1
+18,2026-12-30,TBC,Crystal Palace,Bournemouth,30.8,25.1,44.1,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.4,1 - 1,12.1,0 - 1,8.5
+19,2027-01-02,15:00,Bournemouth,Aston Villa,43.4,27.6,29.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.3,1 - 1,13.0,2 - 1,9.2
+19,2027-01-02,TBC,Brentford,Crystal Palace,52.7,27.1,20.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,12.0,2 - 1,9.7
+19,2027-01-02,TBC,Leeds,Everton,39.1,31.2,29.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.0,1 - 1,13.5,0 - 0,8.8
+19,2027-01-02,TBC,Arsenal,Ipswich,61.4,22.0,16.6,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.3,1 - 1,10.2,2 - 1,9.9
+19,2027-01-02,TBC,Sunderland,Hull,45.3,24.9,29.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.4,1 - 1,12.1,1 - 0,8.7
+19,2027-01-02,TBC,Liverpool,Coventry,61.2,22.7,16.1,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.6,1 - 1,11.0,1 - 0,10.5
+19,2027-01-02,TBC,Chelsea,Newcastle,45.2,21.9,32.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.0,1 - 1,11.6,1 - 2,7.6
+19,2027-01-02,TBC,Nottingham Forest,Fulham,38.0,27.8,34.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.1,0 - 0,11.2,0 - 1,11.0
+19,2027-01-02,TBC,Brighton,Manchester United,49.6,25.4,25.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,12.0,1 - 0,9.0
+19,2027-01-02,TBC,Manchester City,Tottenham,56.0,20.6,23.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,9.4,2 - 0,7.5
+20,2027-01-06,20:00,Arsenal,Brentford,59.6,20.3,20.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.6,2 - 0,8.7
+20,2027-01-06,TBC,Leeds,Manchester City,38.0,30.0,32.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.4,1 - 2,8.6,2 - 1,8.1
+20,2027-01-06,TBC,Manchester United,Newcastle,35.6,21.4,43.0,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.3,1 - 1,11.7,0 - 1,7.8
+20,2027-01-06,TBC,Brighton,Bournemouth,43.0,25.9,31.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.1,1 - 1,11.3,1 - 2,7.5
+20,2027-01-06,TBC,Nottingham Forest,Hull,48.9,25.8,25.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.9,1 - 1,12.4,2 - 1,9.5
+20,2027-01-06,TBC,Fulham,Tottenham,37.8,27.6,34.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.0,0 - 1,10.8,0 - 0,10.6
+20,2027-01-06,TBC,Everton,Aston Villa,38.2,27.7,34.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.3,0 - 0,13.7,0 - 1,12.5
+20,2027-01-06,TBC,Sunderland,Liverpool,27.1,25.4,47.5,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.9,1 - 1,12.1,1 - 2,9.7
+20,2027-01-06,TBC,Crystal Palace,Chelsea,27.2,23.7,49.1,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.4,1 - 1,11.8,0 - 1,8.2
+20,2027-01-06,TBC,Ipswich,Coventry,47.1,27.0,25.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.8,1 - 1,13.7,0 - 0,11.0
+21,2027-01-16,15:00,Bournemouth,Ipswich,57.3,24.1,18.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.8,1 - 1,12.0,2 - 0,10.7
+21,2027-01-16,TBC,Manchester City,Nottingham Forest,52.1,22.9,25.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,10.5,2 - 0,8.2
+21,2027-01-16,TBC,Chelsea,Sunderland,48.0,25.3,26.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.4,1 - 0,8.4
+21,2027-01-16,TBC,Brentford,Brighton,40.0,30.7,29.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.8,1 - 1,12.5,1 - 0,8.1
+21,2027-01-16,TBC,Aston Villa,Manchester United,49.8,27.5,22.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.2,1 - 1,12.6,2 - 1,9.5
+21,2027-01-16,TBC,Tottenham,Leeds,40.0,28.4,31.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.4,1 - 1,10.5,1 - 2,8.2
+21,2027-01-16,TBC,Coventry,Everton,32.5,26.1,41.4,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.5,1 - 1,13.0,1 - 2,8.9
+21,2027-01-16,TBC,Liverpool,Crystal Palace,57.3,25.4,17.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.0,1 - 1,11.8,2 - 0,10.2
+21,2027-01-16,TBC,Hull,Arsenal,30.4,25.6,44.0,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.4,1 - 1,12.4,0 - 1,9.3
+21,2027-01-16,TBC,Newcastle,Fulham,44.8,27.8,27.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.9,1 - 1,12.3,2 - 1,9.6
+22,2027-01-23,15:00,Ipswich,Hull,42.8,24.9,32.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.4,1 - 1,13.4,0 - 1,8.7
+22,2027-01-23,TBC,Everton,Brentford,40.4,24.3,35.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,0 - 1,9.2,1 - 0,9.2
+22,2027-01-23,TBC,Sunderland,Coventry,55.9,22.3,21.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.9,1 - 1,11.9,2 - 0,10.8
+22,2027-01-23,TBC,Nottingham Forest,Bournemouth,34.0,25.3,40.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.3,0 - 1,10.6,1 - 2,8.9
+22,2027-01-23,TBC,Arsenal,Newcastle,60.1,20.6,19.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,9.6,2 - 0,8.6
+22,2027-01-23,TBC,Leeds,Chelsea,48.6,28.4,23.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.8,1 - 1,13.0,2 - 1,9.2
+22,2027-01-23,TBC,Fulham,Aston Villa,37.7,28.3,34.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.3,0 - 0,13.7,1 - 0,12.4
+22,2027-01-23,TBC,Manchester United,Liverpool,33.0,24.6,42.4,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.2,1 - 1,12.9,1 - 2,9.0
+22,2027-01-23,TBC,Brighton,Manchester City,41.2,27.2,31.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.6,1 - 1,12.3,1 - 2,8.2
+22,2027-01-23,TBC,Crystal Palace,Tottenham,34.5,23.6,41.9,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,8.9,1 - 1,13.0,1 - 2,8.6
+23,2027-01-30,15:00,Tottenham,Sunderland,45.8,29.3,24.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,13.0,2 - 1,9.3
+23,2027-01-30,TBC,Brentford,Manchester United,51.2,28.3,20.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.2,1 - 1,12.3,2 - 1,9.6
+23,2027-01-30,TBC,Newcastle,Brighton,41.9,28.0,30.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,12.2,1 - 0,8.7
+23,2027-01-30,TBC,Hull,Crystal Palace,45.0,27.8,27.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,13.0,2 - 1,9.2
+23,2027-01-30,TBC,Coventry,Leeds,30.7,23.6,45.7,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,8.9,1 - 1,12.7,0 - 1,8.7
+23,2027-01-30,TBC,Bournemouth,Fulham,49.0,25.9,25.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.2,1 - 1,12.9,2 - 1,9.4
+23,2027-01-30,TBC,Chelsea,Nottingham Forest,42.7,23.9,33.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.2,1 - 1,13.0,2 - 1,8.8
+23,2027-01-30,TBC,Liverpool,Everton,50.4,25.6,24.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,12.8,2 - 0,9.5
+23,2027-01-30,TBC,Manchester City,Arsenal,44.0,22.9,33.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.8,1 - 1,12.1,1 - 2,8.0
+23,2027-01-30,TBC,Aston Villa,Ipswich,54.5,24.7,20.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.6,1 - 1,11.6,2 - 0,10.1
+24,2027-02-06,15:00,Arsenal,Liverpool,58.0,20.5,21.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,10.6,2 - 0,8.0
+24,2027-02-06,TBC,Brighton,Hull,53.6,24.5,21.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,9.5,2 - 0,8.0
+24,2027-02-06,TBC,Sunderland,Aston Villa,30.1,28.0,41.9,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.8,1 - 1,13.6,0 - 0,9.9
+24,2027-02-06,TBC,Crystal Palace,Coventry,52.0,20.8,27.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,10.8,2 - 0,7.8
+24,2027-02-06,TBC,Ipswich,Tottenham,35.0,24.0,41.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.0,0 - 1,11.5,0 - 0,10.9
+24,2027-02-06,TBC,Everton,Newcastle,42.7,24.9,32.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.6,1 - 1,13.8,0 - 0,9.8
+24,2027-02-06,TBC,Fulham,Manchester City,33.5,28.9,37.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.0,0 - 1,10.6,1 - 2,9.2
+24,2027-02-06,TBC,Leeds,Bournemouth,44.3,25.7,30.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,8.7,1 - 1,10.9,1 - 2,7.9
+24,2027-02-06,TBC,Manchester United,Chelsea,32.9,24.6,42.5,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.1,1 - 1,11.9,2 - 1,7.6
+24,2027-02-06,TBC,Nottingham Forest,Brentford,34.9,25.8,39.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.3,0 - 1,10.0,1 - 2,8.7
+25,2027-02-10,20:00,Everton,Leeds,38.7,26.3,35.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.4,0 - 1,9.3,1 - 0,9.1
+25,2027-02-10,TBC,Coventry,Liverpool,28.1,23.9,48.0,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.2,1 - 1,12.9,1 - 2,9.3
+25,2027-02-10,TBC,Hull,Sunderland,40.2,28.4,31.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.8,1 - 1,13.8,0 - 0,10.0
+25,2027-02-10,TBC,Aston Villa,Bournemouth,44.8,23.6,31.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,11.9,1 - 0,8.0
+25,2027-02-10,TBC,Crystal Palace,Brentford,30.8,22.5,46.7,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.2,1 - 1,12.0,0 - 1,8.0
+25,2027-02-10,TBC,Newcastle,Chelsea,50.5,29.0,20.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,12.2,2 - 0,10.3
+25,2027-02-10,TBC,Fulham,Nottingham Forest,44.9,28.9,26.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.5,1 - 1,13.9,0 - 0,12.3
+25,2027-02-10,TBC,Tottenham,Manchester City,37.1,29.7,33.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.3,1 - 2,9.0,0 - 1,8.1
+25,2027-02-10,TBC,Manchester United,Brighton,31.1,25.4,43.5,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.2,1 - 1,11.9,0 - 1,7.8
+25,2027-02-10,TBC,Ipswich,Arsenal,27.8,26.0,46.2,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.8,1 - 1,13.1,0 - 2,9.3
+26,2027-02-20,15:00,Manchester City,Newcastle,55.6,22.2,22.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,9.4,2 - 0,7.6
+26,2027-02-20,TBC,Bournemouth,Crystal Palace,54.8,26.0,19.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.3,1 - 1,12.3,2 - 1,9.6
+26,2027-02-20,TBC,Brentford,Coventry,54.9,26.1,19.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,11.6,2 - 0,10.6
+26,2027-02-20,TBC,Chelsea,Ipswich,53.7,22.3,24.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,10.9,2 - 0,8.2
+26,2027-02-20,TBC,Liverpool,Hull,57.5,24.4,18.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.3,2 - 0,8.8
+26,2027-02-20,TBC,Arsenal,Fulham,55.2,21.4,23.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,11.4,1 - 0,9.9
+26,2027-02-20,TBC,Nottingham Forest,Manchester United,43.9,29.4,26.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.7,1 - 1,13.8,0 - 0,10.5
+26,2027-02-20,TBC,Brighton,Tottenham,52.7,22.3,25.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,10.1,2 - 0,7.9
+26,2027-02-20,TBC,Sunderland,Everton,36.9,26.6,36.5,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,12.1,1 - 0,11.7
+26,2027-02-20,TBC,Leeds,Aston Villa,41.1,28.6,30.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.0,1 - 1,13.2,2 - 1,8.5
+27,2027-02-27,15:00,Crystal Palace,Sunderland,37.5,27.9,34.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,10.7,2 - 1,8.6,1 - 2,8.0
+27,2027-02-27,TBC,Manchester United,Arsenal,29.4,25.5,45.1,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.8,1 - 1,13.0,1 - 2,9.1
+27,2027-02-27,TBC,Ipswich,Brighton,28.9,26.6,44.5,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.8,1 - 1,13.0,1 - 2,9.2
+27,2027-02-27,TBC,Coventry,Bournemouth,28.4,23.6,48.0,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.7,1 - 1,11.9,0 - 1,9.1
+27,2027-02-27,TBC,Everton,Nottingham Forest,45.6,27.0,27.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.6,1 - 1,14.0,0 - 0,12.5
+27,2027-02-27,TBC,Fulham,Leeds,39.5,27.5,33.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,0 - 1,9.4,1 - 0,9.1
+27,2027-02-27,TBC,Aston Villa,Chelsea,49.9,26.9,23.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.9,1 - 1,12.6,2 - 1,9.5
+27,2027-02-27,TBC,Tottenham,Liverpool,38.1,28.1,33.8,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.1,1 - 2,8.7,2 - 1,8.1
+27,2027-02-27,TBC,Newcastle,Brentford,43.6,26.0,30.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,11.4,1 - 0,7.4
+27,2027-02-27,TBC,Hull,Manchester City,35.3,27.6,37.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.0,1 - 2,9.3,0 - 1,8.0
+28,2027-03-03,20:00,Nottingham Forest,Newcastle,38.5,25.6,35.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.7,0 - 1,10.1,1 - 0,9.5
+28,2027-03-03,TBC,Bournemouth,Tottenham,47.9,25.2,26.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,11.3,1 - 0,7.3
+28,2027-03-03,TBC,Manchester City,Everton,50.5,22.0,27.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,10.7,2 - 0,7.4
+28,2027-03-03,TBC,Arsenal,Crystal Palace,60.2,24.0,15.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.8,2 - 0,9.8
+28,2027-03-03,TBC,Leeds,Hull,50.2,27.6,22.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.9,1 - 1,12.1,2 - 1,9.7
+28,2027-03-03,TBC,Sunderland,Manchester United,39.3,27.8,32.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.8,1 - 0,10.0,0 - 1,10.0
+28,2027-03-03,TBC,Liverpool,Aston Villa,50.6,24.5,24.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.5,1 - 1,12.6,2 - 1,9.5
+28,2027-03-03,TBC,Brighton,Fulham,49.3,22.4,28.3,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,12.0,1 - 0,9.2
+28,2027-03-03,TBC,Brentford,Ipswich,55.0,25.1,19.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.0,1 - 1,12.1,2 - 0,10.7
+28,2027-03-03,TBC,Chelsea,Coventry,56.3,21.6,22.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.9,2 - 0,8.9
+29,2027-03-13,15:00,Leeds,Brighton,38.8,29.1,32.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.4,2 - 1,8.5,1 - 2,8.2
+29,2027-03-13,TBC,Tottenham,Nottingham Forest,40.2,30.0,29.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.7,1 - 1,13.2,2 - 1,8.8
+29,2027-03-13,TBC,Crystal Palace,Fulham,30.2,24.0,45.8,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.5,1 - 1,11.6,0 - 1,8.1
+29,2027-03-13,TBC,Liverpool,Ipswich,62.2,21.6,16.2,Home Win,2 - 0,2,0,-,Upcoming,2 - 0,10.9,1 - 1,10.4,1 - 0,10.1
+29,2027-03-13,TBC,Coventry,Manchester City,26.9,25.2,47.9,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.8,1 - 1,10.3,0 - 2,8.2
+29,2027-03-13,TBC,Bournemouth,Newcastle,48.2,27.6,24.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.2,1 - 0,8.3
+29,2027-03-13,TBC,Chelsea,Arsenal,32.7,24.5,42.8,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.7,1 - 1,13.4,1 - 0,8.6
+29,2027-03-13,TBC,Aston Villa,Hull,52.5,24.1,23.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,10.6,2 - 0,8.4
+29,2027-03-13,TBC,Manchester United,Everton,37.1,22.2,40.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,1 - 2,8.6,2 - 1,8.1
+29,2027-03-13,TBC,Sunderland,Brentford,35.0,26.3,38.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.9,1 - 2,8.9,2 - 1,7.8
+30,2027-03-20,15:00,Brentford,Bournemouth,44.6,25.0,30.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.2,1 - 1,10.8,1 - 2,7.2
+30,2027-03-20,TBC,Brighton,Coventry,56.7,23.7,19.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.0,2 - 0,9.5
+30,2027-03-20,TBC,Manchester City,Manchester United,50.6,25.2,24.2,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,11.5,1 - 0,7.6
+30,2027-03-20,TBC,Ipswich,Crystal Palace,39.9,30.4,29.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.3,1 - 1,13.7,0 - 0,9.8
+30,2027-03-20,TBC,Arsenal,Sunderland,56.9,23.2,19.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,10.0,1 - 1,10.4,2 - 0,9.7
+30,2027-03-20,TBC,Fulham,Liverpool,37.0,26.8,36.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.9,0 - 1,10.4,1 - 0,10.2
+30,2027-03-20,TBC,Hull,Chelsea,41.4,28.9,29.7,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,8.7,1 - 1,13.0,2 - 1,8.6
+30,2027-03-20,TBC,Nottingham Forest,Aston Villa,39.1,25.9,35.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,14.2,0 - 0,11.7,1 - 0,11.3
+30,2027-03-20,TBC,Everton,Tottenham,40.9,26.1,33.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,13.8,0 - 0,9.8
+30,2027-03-20,TBC,Newcastle,Leeds,37.2,29.2,33.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.7,1 - 2,8.5,2 - 1,8.2
+31,2027-04-10,15:00,Sunderland,Ipswich,53.3,22.9,23.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.2,1 - 1,12.5,2 - 0,9.7
+31,2027-04-10,TBC,Leeds,Nottingham Forest,42.7,29.2,28.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.0,1 - 1,13.0,2 - 1,9.1
+31,2027-04-10,TBC,Manchester United,Hull,49.2,21.3,29.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,11.0,1 - 0,7.3
+31,2027-04-10,TBC,Chelsea,Fulham,39.3,23.4,37.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.6,1 - 2,8.5,2 - 1,8.2
+31,2027-04-10,TBC,Liverpool,Newcastle,53.0,25.0,22.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.9,1 - 0,9.4
+31,2027-04-10,TBC,Coventry,Arsenal,27.1,23.9,49.0,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.4,1 - 1,12.8,1 - 2,9.4
+31,2027-04-10,TBC,Bournemouth,Manchester City,41.1,29.3,29.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.0,1 - 1,12.2,1 - 0,7.9
+31,2027-04-10,TBC,Crystal Palace,Everton,32.7,23.3,44.0,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.0,1 - 1,12.1,0 - 1,7.8
+31,2027-04-10,TBC,Tottenham,Brentford,39.3,27.8,32.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.6,1 - 2,8.6,2 - 1,8.2
+31,2027-04-10,TBC,Aston Villa,Brighton,41.6,24.3,34.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.4,1 - 1,13.2,2 - 1,8.7
+32,2027-04-17,15:00,Brighton,Chelsea,49.1,26.0,24.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.8,1 - 1,12.4,2 - 1,9.5
+32,2027-04-17,TBC,Fulham,Sunderland,51.4,27.6,21.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.1,1 - 1,12.5,2 - 0,11.0
+32,2027-04-17,TBC,Brentford,Leeds,48.8,26.1,25.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,11.1,1 - 2,7.2
+32,2027-04-17,TBC,Nottingham Forest,Liverpool,32.3,26.1,41.6,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,11.8,1 - 1,14.0,0 - 0,11.0
+32,2027-04-17,TBC,Hull,Coventry,50.1,26.7,23.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.1,1 - 1,13.0,2 - 0,9.7
+32,2027-04-17,TBC,Arsenal,Aston Villa,51.4,23.5,25.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.9,1 - 0,9.4
+32,2027-04-17,TBC,Ipswich,Manchester United,38.3,28.8,32.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.2,0 - 1,9.1,1 - 2,8.6
+32,2027-04-17,TBC,Manchester City,Crystal Palace,53.4,25.0,21.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,10.0,2 - 0,7.0
+32,2027-04-17,TBC,Newcastle,Tottenham,44.8,27.8,27.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,12.1,1 - 0,9.0
+32,2027-04-17,TBC,Everton,Bournemouth,39.0,26.0,35.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.4,0 - 1,9.2,1 - 0,9.2
+33,2027-04-24,15:00,Chelsea,Manchester City,33.2,25.0,41.8,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.1,1 - 1,12.7,1 - 2,9.1
+33,2027-04-24,TBC,Bournemouth,Arsenal,35.6,28.0,36.4,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.1,1 - 2,9.0,0 - 1,7.8
+33,2027-04-24,TBC,Tottenham,Hull,47.4,29.7,22.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.8,1 - 1,12.3,2 - 1,9.6
+33,2027-04-24,TBC,Manchester United,Crystal Palace,48.2,22.7,29.1,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,11.8,1 - 0,8.2
+33,2027-04-24,TBC,Everton,Brighton,38.6,27.8,33.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.8,1 - 0,10.3,0 - 0,9.6
+33,2027-04-24,TBC,Nottingham Forest,Sunderland,47.2,29.3,23.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.1,1 - 1,13.1,0 - 0,10.2
+33,2027-04-24,TBC,Newcastle,Ipswich,53.5,27.2,19.3,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.5,1 - 1,11.7,2 - 0,11.5
+33,2027-04-24,TBC,Aston Villa,Coventry,55.7,23.9,20.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.2,1 - 1,11.4,2 - 0,10.0
+33,2027-04-24,TBC,Brentford,Fulham,47.5,27.7,24.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.0,1 - 1,12.5,2 - 1,9.5
+33,2027-04-24,TBC,Leeds,Liverpool,36.7,26.3,37.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,1 - 2,9.0,0 - 1,8.5
+34,2027-05-01,15:00,Sunderland,Newcastle,34.5,26.0,39.5,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.5,0 - 1,10.1,0 - 0,8.9
+34,2027-05-01,TBC,Brighton,Nottingham Forest,50.1,24.3,25.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,11.2,1 - 0,8.6
+34,2027-05-01,TBC,Coventry,Manchester United,34.7,27.7,37.6,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.0,1 - 2,9.3,0 - 1,8.1
+34,2027-05-01,TBC,Hull,Bournemouth,40.9,22.9,36.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.8,1 - 2,8.4,2 - 1,8.4
+34,2027-05-01,TBC,Manchester City,Brentford,58.1,21.0,20.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,9.7,2 - 0,8.3
+34,2027-05-01,TBC,Fulham,Everton,42.2,28.6,29.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.0,1 - 1,14.2,0 - 0,13.2
+34,2027-05-01,TBC,Liverpool,Chelsea,55.1,26.0,18.9,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.1,1 - 1,12.2,2 - 0,9.9
+34,2027-05-01,TBC,Arsenal,Tottenham,56.3,21.8,21.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,10.4,2 - 0,8.2
+34,2027-05-01,TBC,Crystal Palace,Aston Villa,27.5,24.0,48.5,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.7,1 - 1,11.6,0 - 1,8.6
+34,2027-05-01,TBC,Ipswich,Leeds,36.8,25.4,37.8,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.6,0 - 1,9.9,1 - 0,9.3
+35,2027-05-08,15:00,Manchester City,Liverpool,56.5,21.0,22.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.8,1 - 1,9.8,2 - 0,8.4
+35,2027-05-08,TBC,Leeds,Arsenal,35.9,28.1,36.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.1,1 - 2,9.0,0 - 1,7.7
+35,2027-05-08,TBC,Fulham,Ipswich,54.1,25.9,20.0,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.5,1 - 1,12.6,2 - 0,10.5
+35,2027-05-08,TBC,Nottingham Forest,Crystal Palace,49.9,29.5,20.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.5,1 - 1,12.9,2 - 0,9.4
+35,2027-05-08,TBC,Brentford,Aston Villa,46.5,27.0,26.5,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.4,1 - 1,12.9,2 - 1,9.2
+35,2027-05-08,TBC,Newcastle,Coventry,52.9,28.7,18.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.7,1 - 1,12.0,2 - 0,10.6
+35,2027-05-08,TBC,Brighton,Sunderland,51.6,25.6,22.8,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.8,2 - 0,9.2
+35,2027-05-08,TBC,Tottenham,Chelsea,43.1,29.3,27.6,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.5,1 - 1,12.9,2 - 1,9.0
+35,2027-05-08,TBC,Everton,Hull,52.6,24.2,23.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.4,1 - 1,12.4,2 - 0,9.9
+35,2027-05-08,TBC,Bournemouth,Manchester United,53.9,26.7,19.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,10.6,1 - 1,12.4,2 - 1,9.6
+36,2027-05-15,15:00,Hull,Fulham,36.0,27.1,36.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.6,0 - 1,10.1,0 - 0,9.1
+36,2027-05-15,TBC,Manchester United,Leeds,34.8,24.4,40.8,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.1,1 - 2,9.1,0 - 1,7.9
+36,2027-05-15,TBC,Crystal Palace,Brighton,27.6,24.4,48.0,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,9.8,1 - 1,12.7,1 - 2,9.3
+36,2027-05-15,TBC,Aston Villa,Newcastle,51.2,23.1,25.7,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,11.7,1 - 0,8.6
+36,2027-05-15,TBC,Chelsea,Everton,41.1,23.9,35.0,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.0,1 - 0,9.1,2 - 1,8.8
+36,2027-05-15,TBC,Coventry,Tottenham,32.6,22.8,44.6,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,10.6,1 - 1,13.4,0 - 0,8.9
+36,2027-05-15,TBC,Sunderland,Bournemouth,33.4,28.3,38.3,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.0,1 - 2,9.2,0 - 1,7.9
+36,2027-05-15,TBC,Liverpool,Brentford,55.1,23.3,21.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.6,1 - 1,11.7,1 - 0,8.4
+36,2027-05-15,TBC,Ipswich,Manchester City,29.8,27.6,42.6,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.6,1 - 1,11.2,0 - 1,7.7
+36,2027-05-15,TBC,Arsenal,Nottingham Forest,55.7,22.9,21.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.8,2 - 0,9.3
+37,2027-05-23,15:00,Brentford,Hull,53.5,26.9,19.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.9,1 - 1,10.8,2 - 0,9.2
+37,2027-05-23,TBC,Newcastle,Crystal Palace,51.6,29.0,19.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.6,1 - 1,11.9,2 - 0,10.6
+37,2027-05-23,TBC,Tottenham,Manchester United,44.1,29.1,26.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.5,1 - 1,13.0,2 - 1,9.0
+37,2027-05-23,TBC,Leeds,Sunderland,46.8,27.8,25.4,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,11.8,1 - 1,13.1,2 - 0,9.3
+37,2027-05-23,TBC,Brighton,Liverpool,44.3,25.1,30.6,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.2,1 - 1,11.7,1 - 0,7.5
+37,2027-05-23,TBC,Nottingham Forest,Ipswich,52.6,27.3,20.1,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,13.3,1 - 1,12.7,2 - 0,10.8
+37,2027-05-23,TBC,Bournemouth,Chelsea,50.4,27.8,21.8,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,9.8,1 - 1,12.1,2 - 1,9.7
+37,2027-05-23,TBC,Fulham,Coventry,56.2,25.6,18.2,Home Win,1 - 0,1,0,-,Upcoming,1 - 0,12.7,1 - 1,12.1,2 - 0,11.2
+37,2027-05-23,TBC,Everton,Arsenal,31.0,27.7,41.3,Away Win,0 - 1,0,1,-,Upcoming,0 - 1,12.3,1 - 1,13.8,0 - 0,10.8
+37,2027-05-23,TBC,Manchester City,Aston Villa,49.1,22.5,28.4,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.3,1 - 1,10.7,1 - 2,7.0
+38,2027-05-30,16:00,Ipswich,Everton,34.4,28.7,36.9,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.7,0 - 1,10.2,1 - 0,9.5
+38,2027-05-30,TBC,Arsenal,Brighton,48.8,24.3,26.9,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.5,1 - 1,12.2,1 - 0,9.4
+38,2027-05-30,TBC,Liverpool,Bournemouth,54.2,23.3,22.5,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.4,1 - 1,10.6,2 - 0,7.0
+38,2027-05-30,TBC,Coventry,Nottingham Forest,32.7,25.1,42.2,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,8.7,1 - 1,12.7,0 - 1,8.3
+38,2027-05-30,TBC,Aston Villa,Tottenham,51.6,21.4,27.0,Home Win,2 - 1,2,1,-,Upcoming,2 - 1,9.7,1 - 1,11.1,1 - 0,7.9
+38,2027-05-30,TBC,Hull,Newcastle,38.5,25.8,35.7,Draw,1 - 1,1,1,-,Upcoming,1 - 1,13.6,0 - 1,9.4,1 - 0,9.4
+38,2027-05-30,TBC,Manchester United,Fulham,36.1,23.8,40.1,Draw,1 - 1,1,1,-,Upcoming,1 - 1,11.8,1 - 2,8.9,2 - 1,7.8
+38,2027-05-30,TBC,Sunderland,Manchester City,28.7,27.1,44.2,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,9.9,1 - 1,11.1,0 - 2,9.0
+38,2027-05-30,TBC,Chelsea,Brentford,36.2,22.6,41.2,Draw,1 - 1,1,1,-,Upcoming,1 - 1,12.5,1 - 2,8.6,2 - 1,8.1
+38,2027-05-30,TBC,Crystal Palace,Leeds,33.8,25.2,41.0,Away Win,1 - 2,1,2,-,Upcoming,1 - 2,8.9,1 - 1,12.1,2 - 1,7.9
