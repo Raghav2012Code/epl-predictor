@@ -38,13 +38,13 @@ The current generated benchmark is held out after a time-series split at 2024-01
 
 | Model | Accuracy | Macro F1 | Log loss | RPS | Goal MAE | Within one goal | Scoreline KL | Variety | Selection |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| Random Forest | 50.6% | 0.472 | 1.031 | 0.2078 | 0.89 | 61.4% | 7.1373 | 25.3% | Production |
+| Random Forest | 50.6% | 0.472 | 1.031 | 0.2078 | 0.89 | 61.4% | 7.1373 | 25.3% | Benchmark |
 | XGBoost | 50.6% | 0.464 | 1.041 | 0.2109 | 0.87 | 58.9% | 10.1708 | 20.9% | Benchmark |
-| Stacked | 50.0% | 0.462 | 1.027 | 0.2077 | 0.87 | 59.5% | 8.4604 | 24.7% | Benchmark |
+| Stacked | 50.0% | 0.462 | 1.029 | 0.2081 | 0.87 | 59.5% | 8.4607 | 24.7% | Production |
 
 These figures are transcribed from `models/metrics.json`, which is the generated source of truth. If the two ever disagree, the metrics file is correct and this table is stale. Scoreline KL (natural log, 6x6 grid capped at 5 goals, lower is better) and Variety (share of argmax picks outside the four most frequent predicted scorelines, higher means more varied) are measured on the held-out evaluation tail (158 matches).
 
-Production is selected by Ranked Probability Score (lower is better): the proper scoring rule for ordered Home/Draw/Away outcomes. Selection uses pooled RPS across three rolling-origin folds (Random Forest 0.1974, Stacked 0.1996, XGBoost 0.1994; pooled metrics and their confidence intervals live in `models/evaluation_receipt.json`); the table above headlines the most recent fold. Random Forest leads on pooled RPS. It is not ahead everywhere: XGBoost and Stacked share the lower goal MAE (0.87 against 0.89).
+Production is selected by Ranked Probability Score (lower is better): the proper scoring rule for ordered Home/Draw/Away outcomes. Selection uses pooled RPS across three rolling-origin folds (Random Forest 0.1986, Stacked 0.1983, XGBoost 0.2001; pooled metrics and their confidence intervals live in `models/evaluation_receipt.json`); the table above headlines the most recent fold. Stacked leads on pooled RPS. It is not ahead everywhere: XGBoost and Stacked share the lower goal MAE (0.87 against 0.89).
 
 These are validation measurements, not a promise of future accuracy. Exact scorelines are especially uncertain; probabilities should be read as distributions.
 

@@ -1,15 +1,15 @@
 {
-  "production_model": "Random Forest",
+  "production_model": "Stacked",
   "calibration_temperature": 1.0,
   "calibration_method": "temperature",
-  "home_goal_correction": 1.0381462272689008,
-  "away_goal_correction": 0.9455877028684062,
-  "market_blend_weight": 0.2,
+  "home_goal_correction": 1.0,
+  "away_goal_correction": 1.0,
+  "market_blend_weight": 0.5,
   "no_market_blend_weight": 0.0,
   "feature_count": 112,
   "scoreline_quality": {
-    "kl_divergence": 7.1373,
-    "argmax_variety": 0.253165,
+    "kl_divergence": 8.4607,
+    "argmax_variety": 0.246835,
     "n_matches": 158
   },
   "models": {
@@ -59,9 +59,9 @@
     },
     "Stacked": {
       "accuracy": 0.5,
-      "log_loss": 1.0271,
-      "macro_f1": 0.4618,
-      "rps": 0.2077,
+      "log_loss": 1.029,
+      "macro_f1": 0.4619,
+      "rps": 0.2081,
       "mae_home_goals": 0.9103,
       "mae_away_goals": 0.8276,
       "avg_goal_mae": 0.8689,
@@ -72,7 +72,7 @@
       "home_goal_correction": 1.0325,
       "away_goal_correction": 0.9694,
       "scoreline_quality": {
-        "kl_divergence": 8.4604,
+        "kl_divergence": 8.4607,
         "argmax_variety": 0.246835,
         "n_matches": 158
       },
@@ -99,21 +99,21 @@
     ],
     "pooled_metrics": {
       "Random Forest": {
-        "rps": 0.1974,
-        "log_loss": 0.9772,
-        "accuracy": 0.5349,
+        "rps": 0.1986,
+        "log_loss": 0.9816,
+        "accuracy": 0.5264,
         "avg_goal_mae": 0.9125
       },
       "XGBoost": {
-        "rps": 0.1994,
-        "log_loss": 0.9841,
-        "accuracy": 0.5349,
+        "rps": 0.2001,
+        "log_loss": 0.9861,
+        "accuracy": 0.5095,
         "avg_goal_mae": 0.9067
       },
       "Stacked": {
-        "rps": 0.1996,
-        "log_loss": 0.9856,
-        "accuracy": 0.5137,
+        "rps": 0.1983,
+        "log_loss": 0.98,
+        "accuracy": 0.5032,
         "avg_goal_mae": 0.9047
       }
     }
