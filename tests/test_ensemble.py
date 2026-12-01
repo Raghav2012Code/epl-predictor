@@ -13,6 +13,7 @@ from src.models import (
     fit_goal_calibration,
     fit_venue_goal_calibration,
     favor_outcome_from_proba,
+    resolve_draw_rule,
     select_calibration_method,
     train_stacked_ensemble,
 )
@@ -91,8 +92,11 @@ def test_elo_member_probas_and_scoreline_contract():
     probas = model.predict_outcome_proba(val[cols])
     assert probas.shape == (len(val), 3)
     assert np.allclose(probas.sum(axis=1), 1.0)
-    for i, (h, a) in enumerate(model.predict_scoreline(val[cols])):
-        fav = favor_outcome_from_proba(probas[i])
+    # Issue #76: resolve the share-based rule for this population, then assert
+    # the scoreline agrees with the outcome the same rule produces.
+    draw_rule = resolve_draw_rule(probas, val["odds_missing"].to_numpy(dtype=float))
+    for i, (h, a) in enumerate(model.predict_scoreline(val[cols], draw_rule=draw_rule)):
+        fav = favor_outcome_from_proba(probas[i], rule=draw_rule)
         assert (h > a) if fav == 2 else ((h == a) if fav == 1 else (h < a))
 
 

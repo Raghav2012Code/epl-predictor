@@ -277,38 +277,45 @@ def test_engineered_dataset_without_odds_is_neutral():
     assert (eng["odds_move_home"] == 0.0).all()
 
 
-def test_shared_outcome_rule_is_regime_aware():
+def test_shared_outcome_rule_hits_the_configured_share():
+    """Issue #76: the rule's margin is a quantile, so the share it calls is the
+    share it was configured with -- on any population, in either regime."""
+    from src.models import favor_outcome_from_proba, resolve_draw_rule
+
+    gaps = np.linspace(0.0, 0.40, 40)
+    frame = np.column_stack([0.30 - gaps / 2, np.full(40, 0.30), 0.30 + gaps / 2])
+    for flag in (0.0, 1.0):
+        rule = resolve_draw_rule(frame, np.full(40, flag))
+        preds = np.array([
+            favor_outcome_from_proba(row, odds_missing=flag, rule=rule) for row in frame
+        ])
+        assert float(np.mean(preds == 1)) == pytest.approx(0.20, abs=0.05)
+
+
+def test_shared_outcome_rule_never_calls_a_draw_below_the_floor():
+    from src.models import favor_outcome_from_proba, resolve_draw_rule
+
+    # Draw probability far below the configured floor, despite a tight race.
+    frame = np.array([[0.40, 0.15, 0.45]])
+    rule = resolve_draw_rule(frame, np.zeros(1))
+    assert favor_outcome_from_proba(frame[0], odds_missing=0.0, rule=rule) == 2
+
+
+def test_shared_outcome_rule_margin_follows_the_share():
+    from src.models import resolve_draw_rule
+
+    gaps = np.linspace(0.0, 0.40, 40)
+    frame = np.column_stack([0.30 - gaps / 2, np.full(40, 0.30), 0.30 + gaps / 2])
+    low = resolve_draw_rule(frame, np.zeros(40), {"market_share": 0.10, "market_min_prob": 0.20})
+    high = resolve_draw_rule(frame, np.zeros(40), {"market_share": 0.50, "market_min_prob": 0.20})
+    assert high["market_margin"] > low["market_margin"]
+
+
+def test_shared_outcome_rule_requires_a_resolved_population():
     from src.models import favor_outcome_from_proba
 
-    # Close race, strong draw prob: draw under both regimes.
-    probas = [0.30, 0.30, 0.40]
-    assert favor_outcome_from_proba(probas, odds_missing=0.0) == 1
-    assert favor_outcome_from_proba(probas, odds_missing=1.0) == 1
-    # |h-a| = 0.11, draw prob 0.24: draw with market present
-    # (margin 0.12, min 0.24), home win without market (min 0.25).
-    probas = [0.31, 0.24, 0.42]
-    assert favor_outcome_from_proba(probas, odds_missing=0.0) == 1
-    assert favor_outcome_from_proba(probas, odds_missing=1.0) == 2
-    # Clear favorite: argmax everywhere.
-    assert favor_outcome_from_proba([0.15, 0.20, 0.65], odds_missing=1.0) == 2
-
-
-def test_shared_outcome_rule_reads_thresholds_from_config(monkeypatch):
-    import src.config as config_mod
-
-    monkeypatch.setattr(
-        config_mod,
-        "get_config",
-        lambda: {"model": {"draw_rule": {
-            "market_margin": 0.01, "market_min_prob": 0.40,
-            "no_market_margin": 0.01, "no_market_min_prob": 0.40,
-        }}},
-    )
-    from src.models import favor_outcome_from_proba
-
-    assert favor_outcome_from_proba([0.30, 0.40, 0.30], odds_missing=0.0) == 1
-    assert favor_outcome_from_proba([0.30, 0.40, 0.30], odds_missing=1.0) == 1
-    assert favor_outcome_from_proba([0.20, 0.25, 0.30], odds_missing=0.0) == 2
+    with pytest.raises(ValueError, match="resolved draw rule"):
+        favor_outcome_from_proba([0.30, 0.30, 0.40], odds_missing=0.0)
 
 
 def test_fixture_features_use_history_or_neutral_prior():

@@ -8,9 +8,9 @@ Phases 0 through 8 are implemented in the current release candidate. The product
 
 | Model | RPS | Accuracy | Goal MAE | Scoreline KL | Variety | Status |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| Random Forest | 0.2078 | 50.6% | 0.89 | 7.1373 | 25.3% | Benchmark |
-| XGBoost | 0.2109 | 50.6% | 0.87 | 10.1708 | 20.9% | Benchmark |
-| Stacked | 0.2081 | 50.0% | 0.87 | 8.4607 | 24.7% | Production |
+| Random Forest | 0.2078 | 51.3% | 0.89 | 7.1321 | 26.6% | Benchmark |
+| XGBoost | 0.2109 | 51.3% | 0.87 | 10.1555 | 20.9% | Benchmark |
+| Stacked | 0.2081 | 49.4% | 0.87 | 8.4514 | 24.7% | Production |
 
 These are time-ordered validation results, not a guarantee of future match accuracy. The dashboard distinguishes recorded scores from projected fixtures; projected fixtures must never be presented as observed results. Scoreline quality (KL divergence vs empirical scorelines and argmax-variety) is measured on the held-out evaluation tail (158 matches) and transcribed from `models/metrics.json`. Production follows pooled RPS across three rolling-origin folds (Random Forest 0.1986, Stacked 0.1983, XGBoost 0.2001); the table headlines the most recent fold.
 

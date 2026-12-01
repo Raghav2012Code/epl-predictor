@@ -349,7 +349,7 @@ def test_precomputed_context_rejects_future_history():
 
 
 def test_scoreline_agrees_with_shared_outcome_rule():
-    from src.models import favor_outcome_from_proba
+    from src.models import favor_outcome_from_proba, resolve_draw_rule
 
     n_samples = 20
     feature_cols = get_feature_column_names()
@@ -361,13 +361,18 @@ def test_scoreline_agrees_with_shared_outcome_rule():
     model = MatchPredictorModel("rf")
     model.fit(X, y_outcome, y_hg, y_ag)
     probas = model.predict_outcome_proba(X)
-    scores = model.predict_scoreline(X)
+    # Issue #76: the rule is resolved once for the population being decided,
+    # then shared by the scoreline and the outcome so they cannot disagree.
+    draw_rule = resolve_draw_rule(probas, X["odds_missing"].to_numpy(dtype=float))
+    scores = model.predict_scoreline(X, draw_rule=draw_rule)
     for i, (h, a) in enumerate(scores):
         # Scorelines must agree with the shared draw-aware decision rule
         # (favor_outcome_from_proba), using the same market-regime flag
         # the model sees for that row.
         fav = favor_outcome_from_proba(
-            probas[i], odds_missing=float(X["odds_missing"].iloc[i])
+            probas[i],
+            odds_missing=float(X["odds_missing"].iloc[i]),
+            rule=draw_rule,
         )
         if fav == 2:
             assert h > a
@@ -433,3 +438,45 @@ def test_benchmark_uses_expected_goals_mae():
         assert np.isfinite(vals["avg_goal_mae"])
         assert "exact_score_acc" in vals
         assert len(vals["pred_scores"]) == len(val_df)
+
+
+def test_served_draw_share_gate_has_teeth():
+    """Issue #76: the served slate, not just the validation slice, must honour
+    the 18-27% draw doctrine."""
+    import pandas as pd
+
+    from src.pipeline import assert_served_draw_share
+    from src.tuning import JOINT_DRAW_SHARE_MAX, JOINT_DRAW_SHARE_MIN
+
+    in_band = pd.DataFrame({"predicted_outcome": ["Draw"] * 20 + ["Home Win"] * 80})
+    assert assert_served_draw_share(in_band) == pytest.approx(0.20)
+
+    at_floor = pd.DataFrame({"predicted_outcome": ["Draw"] * 18 + ["Away Win"] * 82})
+    assert assert_served_draw_share(at_floor) == pytest.approx(JOINT_DRAW_SHARE_MIN)
+
+    # The 13.4% slate that shipped while every gate was green.
+    collapsed = pd.DataFrame({"predicted_outcome": ["Draw"] * 13 + ["Home Win"] * 87})
+    with pytest.raises(AssertionError, match="outside the"):
+        assert_served_draw_share(collapsed)
+
+    too_many = pd.DataFrame({"predicted_outcome": ["Draw"] * 30 + ["Home Win"] * 70})
+    with pytest.raises(AssertionError, match="outside the"):
+        assert_served_draw_share(too_many)
+
+
+def test_draw_rule_resolution_matches_between_tuning_and_serving():
+    """One derivation, two callers: the margin the tuner measures must be the
+    margin serving applies, or the band can pass while the slate fails."""
+    import numpy as np
+
+    from src.models import resolve_draw_rule
+
+    gaps = np.linspace(0.0, 0.40, 30)
+    frame = np.column_stack([0.30 - gaps / 2, np.full(30, 0.30), 0.30 + gaps / 2])
+    flags = np.zeros(30)
+
+    serving = resolve_draw_rule(frame, flags)
+    tuning = resolve_draw_rule(frame, flags, {"market_share": 0.20, "market_min_prob": 0.24})
+
+    assert serving["market_margin"] == pytest.approx(tuning["market_margin"])
+    assert serving["market_min_prob"] == pytest.approx(tuning["market_min_prob"])

@@ -228,9 +228,17 @@ def suggest_joint(trial) -> Dict[str, Any]:
 
     return {
         "draw_rule": {
-            "market_margin": trial.suggest_float("market_margin", 0.02, 0.25),
+            # Issue #76: the search tunes a target called-draw SHARE per
+            # regime, not an absolute margin. The margin is derived per
+            # population by resolve_draw_rule, so a trial that passes here is
+            # a trial that behaves the same on the served fixture list.
+            # Search inside the admissibility band: a share below the floor can
+            # only produce a rejected trial, so it is wasted compute.
+            "market_share": trial.suggest_float(
+                "market_share", JOINT_DRAW_SHARE_MIN, JOINT_DRAW_SHARE_MAX),
             "market_min_prob": trial.suggest_float("market_min_prob", 0.15, 0.35),
-            "no_market_margin": trial.suggest_float("no_market_margin", 0.02, 0.25),
+            "no_market_share": trial.suggest_float(
+                "no_market_share", JOINT_DRAW_SHARE_MIN, JOINT_DRAW_SHARE_MAX),
             "no_market_min_prob": trial.suggest_float("no_market_min_prob", 0.15, 0.35),
         },
         "blend": {
@@ -306,7 +314,12 @@ def evaluate_joint(
 
     missing = (X_eval["odds_missing"].to_numpy(dtype=float)
                if "odds_missing" in X_eval.columns else np.zeros(len(X_eval)))
-    preds = np.array([favor_outcome_from_proba(p, odds_missing=m, rule=rule)
+    # Same derivation serving performs: the trial's share becomes a margin on
+    # THIS frame's gap distribution, so the band measures what serving serves.
+    from src.models import resolve_draw_rule
+
+    resolved_rule = resolve_draw_rule(probas, missing, rule)
+    preds = np.array([favor_outcome_from_proba(p, odds_missing=m, rule=resolved_rule)
                       for p, m in zip(probas, missing)])
     draw_error = float(np.mean(preds != np.asarray(y_eval.values, dtype=int)))
     draw_share = float(np.mean(preds == 1)) if len(preds) else 0.0

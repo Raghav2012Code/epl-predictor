@@ -35,12 +35,39 @@ from src.feature_engineering import (
 from src.models import (
     MatchPredictorModel,
     favor_outcome_from_proba,
+    resolve_draw_rule,
     split_calibration_evaluation,
     train_and_benchmark_models,
+)
+from src.tuning import (
+    JOINT_DRAW_SHARE_MAX,
+    JOINT_DRAW_SHARE_MIN,
+    draw_share_admissible,
 )
 from src.logging_config import get_logger
 
 logger = get_logger(__name__)
+
+
+def assert_served_draw_share(predictions: pd.DataFrame) -> float:
+    """Refuses to publish a forecast slate outside the draw doctrine.
+
+    Returns the served draw share. Issue #76: the band used to be enforced only
+    on the validation slice, so a slate calling 13.4% draws shipped while every
+    gate stayed green. This is the same band, applied to the population users
+    actually see.
+    """
+    if predictions is None or len(predictions) == 0:
+        return 0.0
+    share = float((predictions["predicted_outcome"] == "Draw").mean())
+    if not draw_share_admissible(share):
+        raise AssertionError(
+            f"Served forecast draw share {share:.1%} is outside the "
+            f"{JOINT_DRAW_SHARE_MIN:.0%}-{JOINT_DRAW_SHARE_MAX:.0%} doctrine "
+            f"(n={len(predictions)}). Refusing to publish a draw-collapsed slate; "
+            "re-check the draw rule's share parameters."
+        )
+    return share
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
 MODELS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "models")
@@ -481,6 +508,11 @@ class PremierLeaguePredictionPipeline:
                 "scoreline_quality": production_quality,
                 "models": models_sidecar,
                 "validation": self.validation_receipt,
+                # Issue #76: the draw rule resolved for the served forecast
+                # population. Single-match prediction reuses it so the CLI and
+                # API agree with the dashboard about what counts as a draw.
+                "resolved_draw_rule": dict(getattr(self, "resolved_draw_rule", {}) or {}),
+                "served_draw_share": getattr(self, "served_draw_share", None),
             }
             os.makedirs(os.path.dirname(os.path.abspath(sidecar)), exist_ok=True)
             with open(sidecar, "w", encoding="utf-8") as f:
@@ -502,6 +534,61 @@ class PremierLeaguePredictionPipeline:
         assert_model_compatible(self.best_model, strict=True)
         self.feature_cols = self.best_model.feature_names
         return self.best_model
+
+    def _record_served_draw_rule(self) -> None:
+        """Persists the resolved draw rule and served share into the metrics sidecar.
+
+        The sidecar is written during training, before the forecast exists, so
+        the forecast records these two fields itself (issue #76). Single-match
+        prediction reads them so the CLI and API agree with the dashboard.
+        """
+        import json as _json_record
+
+        sidecar = os.path.join(MODELS_DIR, "metrics.json")
+        try:
+            with open(sidecar, "r", encoding="utf-8") as handle:
+                payload = _json_record.load(handle) or {}
+        except (OSError, ValueError):
+            return
+        payload["resolved_draw_rule"] = dict(getattr(self, "resolved_draw_rule", {}) or {})
+        payload["served_draw_share"] = getattr(self, "served_draw_share", None)
+        try:
+            with open(sidecar, "w", encoding="utf-8") as handle:
+                _json_record.dump(payload, handle, indent=2)
+        except OSError as exc:
+            logger.warning(f"Could not record the served draw rule: {exc}")
+
+    def _served_draw_rule(self) -> Dict[str, float]:
+        """Resolved draw rule recorded by the last season forecast.
+
+        A margin is a property of the population it is applied to, so a single
+        fixture cannot derive its own. The season forecast records the rule it
+        served; single-match prediction reuses it, so the CLI and API agree
+        with the dashboard about what counts as a draw. Falls back to the
+        documented legacy margins when no forecast has been published.
+        """
+        import json as _json_rule
+
+        from src.models import (
+            DRAW_MARGIN,
+            DRAW_MARGIN_NO_MARKET,
+            DRAW_MIN_PROB,
+            DRAW_MIN_PROB_NO_MARKET,
+        )
+
+        try:
+            with open(os.path.join(MODELS_DIR, "metrics.json"), "r", encoding="utf-8") as handle:
+                recorded = (_json_rule.load(handle) or {}).get("resolved_draw_rule") or {}
+            if {"market_margin", "no_market_margin"} <= set(recorded):
+                return {key: float(value) for key, value in recorded.items()}
+        except (OSError, ValueError, TypeError):
+            pass
+        return {
+            "market_margin": DRAW_MARGIN,
+            "market_min_prob": DRAW_MIN_PROB,
+            "no_market_margin": DRAW_MARGIN_NO_MARKET,
+            "no_market_min_prob": DRAW_MIN_PROB_NO_MARKET,
+        }
 
     def resolve_serving_odds(
         self, home_team: str, away_team: str, match_date: datetime
@@ -557,6 +644,7 @@ class PremierLeaguePredictionPipeline:
                 logger.warning("Historical odds cache missing; serving rows will be odds-neutral.")
                 self.odds_df = None
         predictions: List[Dict[str, Any]] = []
+        pending: List[Dict[str, Any]] = []
 
         for _, fix in fixtures.iterrows():
             m_date = fix["date"]
@@ -579,20 +667,23 @@ class PremierLeaguePredictionPipeline:
             p_draw = float(probas[1])
             p_home = float(probas[2])
 
-            pred_scores = self.best_model.predict_scoreline(X_match)[0]
-            pred_hg, pred_ag = pred_scores
             top_scorelines = [
                 {"score": f"{h} - {a}", "prob": prob}
                 for h, a, prob in self.best_model.predict_top_scorelines(X_match, k=3)[0]
             ]
 
-            # Favorite outcome uses the shared draw-aware rule so it always
-            # agrees with home/draw/away probs (scoreline is already
-            # constrained to that outcome in predict_scoreline).
-            fav_idx = favor_outcome_from_proba(
-                probas, odds_missing=float(X_match["odds_missing"].iloc[0])
-            )
-            fav_outcome = "Away Win" if fav_idx == 0 else ("Draw" if fav_idx == 1 else "Home Win")
+            # Issue #76: the draw rule's margin is a quantile of the whole
+            # served fixture population, which is only known once every
+            # fixture has been prepared. Keep the row and defer its outcome and
+            # scoreline to the resolution pass after this loop.
+            pending.append({
+                "index": len(predictions),
+                "X": X_match,
+                "probas": probas,
+                "odds_missing": float(X_match["odds_missing"].iloc[0]),
+            })
+            pred_hg = pred_ag = 0
+            fav_outcome = "Home Win"
 
             rounded_probs = _round_probabilities([p_home, p_draw, p_away])
             pred_item = {
@@ -653,7 +744,37 @@ class PremierLeaguePredictionPipeline:
 
             predictions.append(pred_item)
 
+        # Issue #76: resolve the share-based draw rule once for the whole
+        # served population, then decide every outcome and its scoreline with
+        # that one rule. This is the population the forecast artifact shows.
+        if pending:
+            proba_matrix = np.vstack([item["probas"] for item in pending])
+            missing_flags = np.array([item["odds_missing"] for item in pending], dtype=float)
+            draw_rule = resolve_draw_rule(proba_matrix, missing_flags)
+            for item in pending:
+                fav_idx = favor_outcome_from_proba(
+                    item["probas"], odds_missing=item["odds_missing"], rule=draw_rule
+                )
+                pred_scores = self.best_model.predict_scoreline(item["X"], draw_rule=draw_rule)[0]
+                pred_item = predictions[item["index"]]
+                pred_item["predicted_outcome"] = (
+                    "Away Win" if fav_idx == 0 else ("Draw" if fav_idx == 1 else "Home Win")
+                )
+                pred_item["predicted_score"] = f"{pred_scores[0]} - {pred_scores[1]}"
+                pred_item["pred_home_goals"] = pred_scores[0]
+                pred_item["pred_away_goals"] = pred_scores[1]
+            self.resolved_draw_rule = draw_rule
+        else:
+            draw_rule = resolve_draw_rule(np.zeros((0, 3)), np.zeros(0))
+            self.resolved_draw_rule = draw_rule
+
         pred_df = pd.DataFrame(predictions)
+
+        # Issue #76 gate: the served forecast set must honour the draw doctrine.
+        # The band was previously enforced only on the validation slice, which
+        # is how a 13.4% served share shipped while every gate stayed green.
+        self.served_draw_share = assert_served_draw_share(pred_df)
+        self._record_served_draw_rule()
 
         # Export CSV (flat top-3 columns; the object column holds dicts)
         os.makedirs(DATA_DIR, exist_ok=True)
@@ -755,12 +876,13 @@ class PremierLeaguePredictionPipeline:
             odds_row=market, odds_df=self.odds_df,
         )
         probas = self.best_model.predict_outcome_proba(X_match)[0]
-        pred_scores = self.best_model.predict_scoreline(X_match)[0]
+        draw_rule = self._served_draw_rule()
+        pred_scores = self.best_model.predict_scoreline(X_match, draw_rule=draw_rule)[0]
         exp_hg, exp_ag = self.best_model.predict_expected_goals(X_match)
 
         p_away, p_draw, p_home = probas[0], probas[1], probas[2]
         fav_idx = favor_outcome_from_proba(
-            probas, odds_missing=float(X_match["odds_missing"].iloc[0])
+            probas, odds_missing=float(X_match["odds_missing"].iloc[0]), rule=draw_rule
         )
         fav_outcome = "Away Win" if fav_idx == 0 else ("Draw" if fav_idx == 1 else "Home Win")
 

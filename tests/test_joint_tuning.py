@@ -47,8 +47,9 @@ def test_tune_joint_is_deterministic_with_full_receipt():
     # value at a tolerance rather than demanding bit-identical arithmetic.
     assert abs(first["value"] - second["value"]) < 1e-9
     params = first["params"]
+    # Issue #76: the search tunes target called-draw SHARES, not margins.
     assert set(params["draw_rule"]) == {
-        "market_margin", "market_min_prob", "no_market_margin", "no_market_min_prob",
+        "market_share", "market_min_prob", "no_market_share", "no_market_min_prob",
     }
     assert set(params["blend"]) == {"blend_classifier", "blend_poisson", "blend_supremacy"}
     assert params["scoreline_theta"] in SCORELINE_RHO_VALUES
@@ -65,8 +66,8 @@ def test_joint_record_flows_into_serving_accessors(tmp_path, monkeypatch):
         "joint": {
             "params": {
                 "draw_rule": {
-                    "market_margin": 0.05, "market_min_prob": 0.30,
-                    "no_market_margin": 0.06, "no_market_min_prob": 0.31,
+                    "market_share": 0.18, "market_min_prob": 0.30,
+                    "no_market_share": 0.19, "no_market_min_prob": 0.31,
                 },
                 "blend": {
                     "blend_classifier": 0.2, "blend_poisson": 0.3, "blend_supremacy": 0.5,
@@ -81,8 +82,8 @@ def test_joint_record_flows_into_serving_accessors(tmp_path, monkeypatch):
 
     assert get_joint_params() == record["joint"]["params"]
     rule = get_draw_rule()
-    assert rule["market_margin"] == 0.05 and rule["market_min_prob"] == 0.30
-    assert rule["no_market_margin"] == 0.06 and rule["no_market_min_prob"] == 0.31
+    assert rule["market_share"] == 0.18 and rule["market_min_prob"] == 0.30
+    assert rule["no_market_share"] == 0.19 and rule["no_market_min_prob"] == 0.31
     weights = blend_weights()
     assert abs(sum(weights) - 1.0) < 1e-12
     assert weights == (0.2, 0.3, 0.5)
@@ -95,7 +96,7 @@ def test_serving_accessors_fall_back_without_joint_record(tmp_path, monkeypatch)
     monkeypatch.setattr(tuning_mod, "TUNING_PATH", str(tmp_path / "absent.json"))
     assert get_joint_params() == {}
     rule = get_draw_rule()
-    assert set(rule) == {"market_margin", "market_min_prob", "no_market_margin", "no_market_min_prob"}
+    assert set(rule) == {"market_share", "market_min_prob", "no_market_share", "no_market_min_prob"}
     assert all(isinstance(value, float) for value in rule.values())
     weights = blend_weights()
     assert abs(sum(weights) - 1.0) < 1e-12
@@ -116,11 +117,11 @@ def test_draw_share_band_rejects_impossible_receipts():
 
     train, val, cols = _frames()
     blend = {"blend_classifier": 0.6, "blend_poisson": 0.0, "blend_supremacy": 0.4}
-    # Margin 1.0 with min_prob 0.0 calls everything a draw: share exactly 1
-    # for any probabilities, so the trial always scores inf.
+    # Share 1.0 with min_prob 0.0 calls everything a draw: the quantile lands on
+    # the maximum gap, so every floor-passing row is a draw and the trial is inf.
     always = {
-        "market_margin": 1.0, "market_min_prob": 0.0,
-        "no_market_margin": 1.0, "no_market_min_prob": 0.0,
+        "market_share": 1.0, "market_min_prob": 0.0,
+        "no_market_share": 1.0, "no_market_min_prob": 0.0,
     }
     out = evaluate_joint(
         {"draw_rule": always, "blend": blend,
@@ -136,8 +137,8 @@ def test_draw_share_band_accepts_permissive_receipt():
 
     train, val, cols = _frames()
     lax_rule = {
-        "market_margin": 0.25, "market_min_prob": 0.15,
-        "no_market_margin": 0.25, "no_market_min_prob": 0.15,
+        "market_share": 0.20, "market_min_prob": 0.15,
+        "no_market_share": 0.20, "no_market_min_prob": 0.15,
     }
     out = evaluate_joint(
         {"draw_rule": lax_rule,
@@ -158,8 +159,8 @@ def test_study_ignores_persisted_joint_record(tmp_path, monkeypatch):
         "joint": {
             "params": {
                 "draw_rule": {
-                    "market_margin": 0.05, "market_min_prob": 0.30,
-                    "no_market_margin": 0.06, "no_market_min_prob": 0.31,
+                    "market_share": 0.18, "market_min_prob": 0.30,
+                    "no_market_share": 0.19, "no_market_min_prob": 0.31,
                 },
                 "blend": {
                     "blend_classifier": 0.2, "blend_poisson": 0.3, "blend_supremacy": 0.5,

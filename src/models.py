@@ -337,9 +337,18 @@ DRAW_MIN_PROB = 0.24
 DRAW_MARGIN_NO_MARKET = 0.12
 DRAW_MIN_PROB_NO_MARKET = 0.25
 
+# Issue #76: the margin is a POPULATION QUANTILE, not a constant. An absolute
+# margin on the home-away gap implies a different draw share on every
+# population -- the validation slice called 20.5% draws while the served
+# 2026/27 fixture list called 13.4% from the same number. These shares are the
+# target called-draw rate per regime; resolve_draw_rule turns them into
+# margins for whatever frame the decision is applied to.
+DRAW_SHARE = 0.20
+DRAW_SHARE_NO_MARKET = 0.20
+
 # Joint receipt key sets (issue #53): the single Optuna search records these
 # in models/tuning.json; serving accessors prefer them over config/constants.
-JOINT_DRAW_KEYS = ("market_margin", "market_min_prob", "no_market_margin", "no_market_min_prob")
+JOINT_DRAW_KEYS = ("market_share", "market_min_prob", "no_market_share", "no_market_min_prob")
 JOINT_BLEND_KEYS = ("blend_classifier", "blend_poisson", "blend_supremacy")
 
 
@@ -368,14 +377,18 @@ SCORELINE_DISPERSION_VALUES = (0.5, 0.7, 0.85, 1.0, 1.2, 1.5)
 
 
 def get_draw_rule() -> Dict[str, float]:
-    """Returns draw thresholds: joint tuning receipt first, then config, then defaults."""
+    """Returns the share-based draw rule: joint receipt, then config, then defaults.
+
+    Values are target called-draw shares and draw-probability floors, not
+    margins. Use ``resolve_draw_rule`` to turn them into margins for a frame.
+    """
     from src.config import get_config
 
     configured = get_config().get("model", {}).get("draw_rule", {})
     rule = {
-        "market_margin": float(configured.get("market_margin", DRAW_MARGIN)),
+        "market_share": float(configured.get("market_share", DRAW_SHARE)),
         "market_min_prob": float(configured.get("market_min_prob", DRAW_MIN_PROB)),
-        "no_market_margin": float(configured.get("no_market_margin", DRAW_MARGIN_NO_MARKET)),
+        "no_market_share": float(configured.get("no_market_share", DRAW_SHARE_NO_MARKET)),
         "no_market_min_prob": float(configured.get("no_market_min_prob", DRAW_MIN_PROB_NO_MARKET)),
     }
     try:
@@ -389,16 +402,76 @@ def get_draw_rule() -> Dict[str, float]:
     return rule
 
 
+def resolve_draw_rule(probas, odds_missing=None, rule_overrides: Optional[Dict[str, float]] = None) -> Dict[str, float]:
+    """Converts the share-based rule into concrete margins for one population.
+
+    The margin is the quantile of the absolute home-away gap -- among rows that
+    clear the draw-probability floor -- that implies the target called-draw
+    share, per regime. The quantile is scaled by the share of rows passing the
+    floor so the *achieved* share tracks the target rather than the target
+    being diluted by the floor.
+
+    Every populated frame gets its own margins, which is the whole point: the
+    threshold means the same thing on a validation slice and on a fixture list.
+    """
+    matrix = np.atleast_2d(np.asarray(probas, dtype=float))
+    if matrix.ndim != 2 or matrix.shape[1] != 3:
+        raise ValueError("resolve_draw_rule needs an (n, 3) [Away, Draw, Home] matrix.")
+    if odds_missing is None:
+        flags = np.zeros(len(matrix), dtype=float)
+    else:
+        flags = np.asarray(odds_missing, dtype=float).reshape(-1)
+        if len(flags) != len(matrix):
+            raise ValueError("odds_missing must have one flag per probability row.")
+
+    rule = dict(get_draw_rule())
+    if rule_overrides:
+        # Tolerant of an older receipt: only known share keys are overlaid, so
+        # a record written before #76 (margins) degrades to the configured
+        # shares instead of raising.
+        for key in JOINT_DRAW_KEYS:
+            value = rule_overrides.get(key)
+            if value is not None and float(value) == float(value):
+                rule[key] = float(value)
+
+    resolved: Dict[str, float] = {}
+    for prefix, missing_regime in (("market", False), ("no_market", True)):
+        rows = matrix[(flags >= 0.5) if missing_regime else (flags < 0.5)]
+        min_prob = float(rule[f"{prefix}_min_prob"])
+        share = float(np.clip(rule[f"{prefix}_share"], 0.0, 1.0))
+        margin = 0.0
+        if len(rows):
+            gap = np.abs(rows[:, 2] - rows[:, 0])
+            passing = rows[:, 1] >= min_prob
+            if passing.any():
+                # Widen the quantile by the floor's pass rate so the achieved
+                # share lands on the target wherever the floor allows it.
+                quantile = np.clip(share * len(rows) / int(passing.sum()), 0.0, 1.0)
+                margin = float(np.quantile(gap[passing], quantile))
+        resolved[f"{prefix}_margin"] = margin
+        resolved[f"{prefix}_min_prob"] = min_prob
+    return resolved
+
+
 def favor_outcome_from_proba(probas, odds_missing: float = 0.0, rule=None) -> int:
     """Maps a [p_away, p_draw, p_home] vector to 0 (Away), 1 (Draw), 2 (Home).
 
     A close home/away race with a robust draw probability is called a
     draw; thresholds are regime-aware because market-present and
-    no-market proba distributions differ sharply. An explicit ``rule``
-    mapping (same keys as ``get_draw_rule``) overrides the configured one;
-    this stays the single draw-decision source for every caller.
+    no-market proba distributions differ sharply.
+
+    ``rule`` must be a *resolved* rule -- concrete margins from
+    ``resolve_draw_rule``. Margins depend on the population they are applied
+    to, so a single row cannot derive its own; passing an unresolved rule is a
+    programming error and raises rather than silently deciding on a degenerate
+    margin. This stays the single draw-decision source for every caller.
     """
-    rule = dict(rule) if rule else get_draw_rule()
+    rule = dict(rule) if rule else {}
+    if "market_margin" not in rule or "no_market_margin" not in rule:
+        raise ValueError(
+            "favor_outcome_from_proba needs a resolved draw rule with concrete margins; "
+            "call resolve_draw_rule(probas, odds_missing) first."
+        )
     if float(odds_missing) >= 0.5:
         margin, min_prob = rule["no_market_margin"], rule["no_market_min_prob"]
     else:
@@ -1102,7 +1175,9 @@ class MatchPredictorModel:
             exp_ag = exp_ag * self.away_goal_correction
         return exp_hg, exp_ag
 
-    def predict_scoreline(self, X: pd.DataFrame) -> List[Tuple[int, int]]:
+    def predict_scoreline(
+        self, X: pd.DataFrame, draw_rule: Optional[Dict[str, float]] = None
+    ) -> List[Tuple[int, int]]:
         """Forecasts integer scoreline for each match in X using Poisson mode argmax.
 
         Selects the highest-probability joint scoreline (h, a) consistent with
@@ -1127,13 +1202,26 @@ class MatchPredictorModel:
             dispersion=getattr(self, "scoreline_dispersion", _dispersion),
         )
 
+        # Issue #76: the draw rule's margin is a quantile of THIS frame's
+        # home-away gap, so resolve it once per population, never per row.
+        # Callers deciding a population larger than this frame pass their own.
+        no_market_flags = (
+            X["odds_missing"].to_numpy(dtype=float)
+            if "odds_missing" in X.columns
+            else np.zeros(len(X), dtype=float)
+        )
+        resolved_rule = (
+            draw_rule if draw_rule is not None
+            else resolve_draw_rule(probas, no_market_flags)
+        )
         for i in range(len(X)):
             grid = grids[i]
             # Favored outcome uses the shared draw-aware rule (see
             # favor_outcome_from_proba) so the scoreline always agrees with
             # the pipeline's predicted_outcome: 0: Away, 1: Draw, 2: Home.
-            no_market = float(X["odds_missing"].iloc[i]) if "odds_missing" in X.columns else 0.0
-            fav_outcome = favor_outcome_from_proba(probas[i], odds_missing=no_market)
+            fav_outcome = favor_outcome_from_proba(
+                probas[i], odds_missing=float(no_market_flags[i]), rule=resolved_rule
+            )
 
             # Select best scoreline matching favored outcome
             best_s = (1, 1)
@@ -1384,7 +1472,8 @@ def _score_benchmark_model(
     # Operational decision rule (draw-aware, regime-aware), so reported
     # accuracy/F1 reflect what the pipeline actually publishes.
     _missing = eval_X["odds_missing"].values if "odds_missing" in eval_X.columns else np.zeros(len(eval_X))
-    val_preds = np.array([favor_outcome_from_proba(p, odds_missing=m)
+    _draw_rule = resolve_draw_rule(val_proba, _missing)
+    val_preds = np.array([favor_outcome_from_proba(p, odds_missing=m, rule=_draw_rule)
                           for p, m in zip(val_proba, _missing)])
     exp_hg, exp_ag = model.predict_expected_goals(eval_X)
     pred_scores = model.predict_scoreline(eval_X)
@@ -1642,16 +1731,19 @@ class EloPoissonModel:
         self.calibration_scores = {"temperature": float(score), "sigmoid": float("inf"), "isotonic": float("inf")}
         return {"winner": "temperature", "scores": self.calibration_scores}
 
-    def predict_scoreline(self, X: pd.DataFrame) -> List[Tuple[int, int]]:
+    def predict_scoreline(
+        self, X: pd.DataFrame, draw_rule: Optional[Dict[str, float]] = None
+    ) -> List[Tuple[int, int]]:
         """Constrained-argmax scorelines consistent with the shared rule."""
         lam_h, lam_a = self.predict_expected_goals(X)
         probas = self.predict_outcome_proba(X)
         missing = X["odds_missing"].values if "odds_missing" in X.columns else np.zeros(len(X))
+        resolved_rule = draw_rule if draw_rule is not None else resolve_draw_rule(probas, missing)
         grids, _ = MatchPredictorModel.compute_poisson_grid(lam_h, lam_a, max_goals=10)
         scorelines: List[Tuple[int, int]] = []
         for i in range(len(X)):
             grid = grids[i]
-            fav_outcome = favor_outcome_from_proba(probas[i], odds_missing=float(missing[i]))
+            fav_outcome = favor_outcome_from_proba(probas[i], odds_missing=float(missing[i]), rule=resolved_rule)
             best_s, best_p = (1, 1), -1.0
             for h in range(11):
                 for a in range(11):

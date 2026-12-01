@@ -41,12 +41,15 @@ model:
   calibration_grid_max: 3.0
   calibration_grid_step: 0.05
   draw_rule:
-    # Fallback defaults (historical receipt from the disjoint
-    # evaluation/forecast grids). The joint tuning receipt overrides
-    # these when present; do not retype receipt values here.
-    market_margin: 0.12
+    # Issue #76: target called-draw SHARES, not absolute margins. An absolute
+    # margin implies a different draw share on every population -- the
+    # validation slice called 20.5% draws while the served 2026/27 fixture
+    # list called 13.4% from the same value. resolve_draw_rule turns a share
+    # into a margin for whatever frame the decision is applied to.
+    # The joint tuning receipt overrides these when present.
+    market_share: 0.20
     market_min_prob: 0.24
-    no_market_margin: 0.12
+    no_market_share: 0.20
     no_market_min_prob: 0.25
   # Fraction of training rows whose market features are masked to neutral
   # (odds_missing=1). Teaches the model the no-market regime so serving

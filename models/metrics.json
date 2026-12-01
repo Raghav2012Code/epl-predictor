@@ -8,15 +8,15 @@
   "no_market_blend_weight": 0.0,
   "feature_count": 112,
   "scoreline_quality": {
-    "kl_divergence": 8.4607,
+    "kl_divergence": 8.4514,
     "argmax_variety": 0.246835,
     "n_matches": 158
   },
   "models": {
     "Random Forest": {
-      "accuracy": 0.5063,
+      "accuracy": 0.5127,
       "log_loss": 1.0308,
-      "macro_f1": 0.472,
+      "macro_f1": 0.4766,
       "rps": 0.2078,
       "mae_home_goals": 0.9223,
       "mae_away_goals": 0.8573,
@@ -28,29 +28,29 @@
       "home_goal_correction": 1.0381,
       "away_goal_correction": 0.9456,
       "scoreline_quality": {
-        "kl_divergence": 7.1373,
-        "argmax_variety": 0.253165,
+        "kl_divergence": 7.1321,
+        "argmax_variety": 0.265823,
         "n_matches": 158
       },
       "scoreline_theta": -0.06,
       "scoreline_dispersion": 1.0
     },
     "XGBoost": {
-      "accuracy": 0.5063,
+      "accuracy": 0.5127,
       "log_loss": 1.0412,
-      "macro_f1": 0.4637,
+      "macro_f1": 0.4804,
       "rps": 0.2109,
       "mae_home_goals": 0.9051,
       "mae_away_goals": 0.8285,
       "avg_goal_mae": 0.8668,
       "exact_score_acc": 0.1392,
-      "within_1_goal_acc": 0.5886,
+      "within_1_goal_acc": 0.6076,
       "calibration_temperature": 1.0,
       "calibration_method": "temperature",
       "home_goal_correction": 1.0312,
       "away_goal_correction": 0.9644,
       "scoreline_quality": {
-        "kl_divergence": 10.1708,
+        "kl_divergence": 10.1555,
         "argmax_variety": 0.208861,
         "n_matches": 158
       },
@@ -58,21 +58,21 @@
       "scoreline_dispersion": 1.0
     },
     "Stacked": {
-      "accuracy": 0.5,
+      "accuracy": 0.4937,
       "log_loss": 1.029,
-      "macro_f1": 0.4619,
+      "macro_f1": 0.4574,
       "rps": 0.2081,
       "mae_home_goals": 0.9103,
       "mae_away_goals": 0.8276,
       "avg_goal_mae": 0.8689,
       "exact_score_acc": 0.1203,
-      "within_1_goal_acc": 0.5949,
+      "within_1_goal_acc": 0.6076,
       "calibration_temperature": 1.0,
       "calibration_method": "temperature",
       "home_goal_correction": 1.0325,
       "away_goal_correction": 0.9694,
       "scoreline_quality": {
-        "kl_divergence": 8.4607,
+        "kl_divergence": 8.4514,
         "argmax_variety": 0.246835,
         "n_matches": 158
       },
@@ -101,21 +101,28 @@
       "Random Forest": {
         "rps": 0.1986,
         "log_loss": 0.9816,
-        "accuracy": 0.5264,
+        "accuracy": 0.5349,
         "avg_goal_mae": 0.9125
       },
       "XGBoost": {
         "rps": 0.2001,
         "log_loss": 0.9861,
-        "accuracy": 0.5095,
+        "accuracy": 0.5264,
         "avg_goal_mae": 0.9067
       },
       "Stacked": {
         "rps": 0.1983,
         "log_loss": 0.98,
-        "accuracy": 0.5032,
+        "accuracy": 0.5201,
         "avg_goal_mae": 0.9047
       }
     }
-  }
+  },
+  "resolved_draw_rule": {
+    "market_margin": 0.13407856193696227,
+    "market_min_prob": 0.19726635403455023,
+    "no_market_margin": 0.10503835444577281,
+    "no_market_min_prob": 0.16867036392764514
+  },
+  "served_draw_share": 0.2
 }

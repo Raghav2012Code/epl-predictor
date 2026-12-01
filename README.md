@@ -38,9 +38,9 @@ The current generated benchmark is held out after a time-series split at 2024-01
 
 | Model | Accuracy | Macro F1 | Log loss | RPS | Goal MAE | Within one goal | Scoreline KL | Variety | Selection |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| Random Forest | 50.6% | 0.472 | 1.031 | 0.2078 | 0.89 | 61.4% | 7.1373 | 25.3% | Benchmark |
-| XGBoost | 50.6% | 0.464 | 1.041 | 0.2109 | 0.87 | 58.9% | 10.1708 | 20.9% | Benchmark |
-| Stacked | 50.0% | 0.462 | 1.029 | 0.2081 | 0.87 | 59.5% | 8.4607 | 24.7% | Production |
+| Random Forest | 51.3% | 0.477 | 1.031 | 0.2078 | 0.89 | 61.4% | 7.1321 | 26.6% | Benchmark |
+| XGBoost | 51.3% | 0.480 | 1.041 | 0.2109 | 0.87 | 60.8% | 10.1555 | 20.9% | Benchmark |
+| Stacked | 49.4% | 0.457 | 1.029 | 0.2081 | 0.87 | 60.8% | 8.4514 | 24.7% | Production |
 
 These figures are transcribed from `models/metrics.json`, which is the generated source of truth. If the two ever disagree, the metrics file is correct and this table is stale. Scoreline KL (natural log, 6x6 grid capped at 5 goals, lower is better) and Variety (share of argmax picks outside the four most frequent predicted scorelines, higher means more varied) are measured on the held-out evaluation tail (158 matches).
 
