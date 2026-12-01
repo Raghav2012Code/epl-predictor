@@ -133,7 +133,7 @@ One named configuration change per run, measured against the committed incumbent
 .venv\Scripts\python.exe -m src.experiments diff --name "wider blend grid" --candidate models/experiments/wider-blend-grid/evaluation_receipt.json
 ```
 
-Reports carry paired bootstrap intervals and the programme's decision rule (RPS must improve with an interval excluding zero; log loss may not regress by more than 0.005). Receipts built from different data snapshots, folds, or populations are refused rather than diffed.
+Reports carry paired bootstrap intervals and the programme's decision rule (RPS must improve with an interval excluding zero; log loss may not regress by more than 0.005). Receipts built from different data snapshots, folds, or populations are refused rather than diffed. A rejected change is recorded with its measurement; see [docs/venue-corrections.md](docs/venue-corrections.md) for the served venue-correction experiment.
 
 ## API
 
